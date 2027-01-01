@@ -31,6 +31,23 @@ You get the course "Electronics A & B", the staff `teacher` and `assistant` (onl
 power" with nine cards, one of each kind and one more question. Some names are long, written from right to left or look like code: that is
 intended.
 
+## Smoke test
+
+About 15 minutes, with the course of the script and a browser window for each role.
+
+- [ ] Teacher: open the settings of the quiz. *Warm-up* stands at *Needed once*.
+- [ ] Teacher: *Edit the warm-up cards* shows nine cards. Change the title of one and save. The preview has the new title.
+- [ ] Teacher: *Preview*, go to the last card. Nothing of it appears under *Who is ready*.
+- [ ] Mara (`s001`): *Attempt quiz*. The warm-up comes first, the start is refused.
+- [ ] Mara: answer *Warm up* wrong. The explanation appears, *Next* works.
+- [ ] Mara: reload the page at card 5. It opens at card 5.
+- [ ] Mara: last card, tick the sentence, start. Question 1 is there and the clock runs from 45 minutes.
+- [ ] Mara: open *Cards at hand*. Only three cards are in it.
+- [ ] Teacher: *Who is ready* shows one person as *Ready*.
+- [ ] Teacher: let Jonas (`s004`) through with a reason. Jonas starts at once.
+- [ ] Assistant: sees only the group "Monday lab".
+- [ ] Mara: open the address of *Who is ready*. Moodle refuses.
+
 ## Automatic tests
 
 From the root of Moodle, after setting up PHPUnit:
@@ -169,3 +186,69 @@ Use the course of the seed script after a few students have finished the warm-up
 - [ ] TP-99 Export the data of a student (*Privacy and policies > Data requests*). The file holds their progress, answers and the reason of their
   exemption, and nobody else. (automatic)
 - [ ] TP-100 Delete the data of a teacher. The cards stay, the name is gone. (automatic)
+
+## More cases from the trial
+
+- [ ] TP-101 Switch Moodle to a language written from right to left. Text runs from the right, formulas still read *U = R · I*.
+- [ ] TP-102 Take each preset once from the first attempt to the second. *Refresh*: needed, then can be skipped. *Before the lab*: asks for the
+  sentence each time. *Exam start*: needed once. (automatic)
+- [ ] TP-104 Before the attempt, copy the address of a picture on a card that is not *At hand during the attempt*. Open it during the attempt: not
+  found. The picture of a card at hand opens. (automatic)
+- [ ] TP-105 Switch the warm-up off and keep the cards. A student gets no card, no picture and no answer, also not through a web service. (automatic)
+- [ ] TP-106 Open the course for guests and suspend the enrolment of a teacher. The teacher is refused on the editor, on *Who is ready* and when
+  copying cards. (automatic)
+- [ ] TP-107 *Before each attempt*: finish two attempts and the warm-up for the third, then delete the second attempt. The warm-up is needed again.
+  (automatic)
+- [ ] TP-103 Remove the plugin. Its tables, files, settings and the chosen look of each person are gone, and the quiz starts as before.
+
+## A room at the same time
+
+Ten students are enough to find faults. With the data of the script:
+
+```
+php mod/quiz/accessrule/warmup/tests/trial/seed.php --password=<choose one> --students=10
+php mod/quiz/accessrule/warmup/tests/trial/room.php --password=<the same> --cmid=<as printed> --students=10
+```
+
+The second script logs in all students, opens the quiz and the cards, saves the place after each card, answers both questions, finishes and starts
+the attempt. It prints the times of each step and every request that failed.
+
+**Passed if** no request fails and 95 of 100 requests need less than five seconds. Afterwards, *Who is ready* shows all ten as *Ready*. Then back up
+the course with users and restore it: the copy has the same numbers. For a measurement with more people, raise `--students` in both and add `--parallel=50`.
+
+While the room is busy, also cause these faults in a browser with the tools for developers:
+
+| Fault | What has to happen |
+|:--|:--|
+| The server refuses connections | Cards still turn. The start says that the server does not reply, and works when it is back |
+| The server hangs | The same after 12 seconds |
+| The server answers 503 | The same at once |
+| The session has ended | A sentence and a button to load the page again |
+
+## Figures
+
+Version 1.0.0, 2 January 2027. 300 simulated students, 50 at the same time, Moodle 5.3, PHP 8.3, PostgreSQL 17, one laptop with ten cores that was also
+running other work.
+
+| Step | Half of them below | 95 of 100 below | Failed |
+|:--|--:|--:|--:|
+| Page of the quiz | 1.5 s | 2.8 s | 0 |
+| All cards | 1.2 s | 2.7 s | 0 |
+| Place saved, for each of nine cards | 0.8 to 1.1 s | 1.4 to 2.1 s | 0 |
+| Answer checked | 0.8 to 0.9 s | 1.6 to 1.7 s | 0 |
+| Warm-up finished | 0.7 s | 1.4 s | 0 |
+| Attempt started | 2.2 s | 3.1 s | 0 |
+
+The table under *Who is ready* needs the same 17 database reads for 30 and for 300 people. Backup of the course with all 300 people: 4 seconds, restore:
+5 seconds, with 300 warm-ups and 600 answers in both.
+
+## Tracing a fault
+
+- **Somebody cannot start:** *Who is ready* names the state. Then look at the duty in the settings of the quiz and at the row of the person in
+  `quizaccess_warmup_pass`. `attempt` is the number of the attempt that comes next, and `timefinished` has to be above 0.
+- **A card is missing for students but stands in the editor:** its kind is unknown or its data is broken. With debugging for developers, the page of the
+  cards names the number of the card and the reason.
+- **Buttons do nothing:** open the console of the browser. Without JavaScript the cards appear as a list with a form, and everything still works.
+- **Wrong look after an update:** purge the caches.
+
+A report of a fault needs the versions of Moodle and the plugin, the duty of the quiz, the role, and the steps. Leave out real names.

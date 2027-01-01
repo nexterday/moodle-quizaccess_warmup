@@ -92,6 +92,6 @@ class sources {
             settings::SHARING_CATEGORY => (int)$row->category === (int)$target->category,
             default => false,
         };
-        return $shared || has_capability('quizaccess/warmup:manage', context_module::instance($row->cmid));
+        return $shared || access::may('quizaccess/warmup:manage', context_module::instance($row->cmid));
     }
 }

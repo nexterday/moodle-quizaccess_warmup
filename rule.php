@@ -26,6 +26,7 @@
 use mod_quiz\form\preflight_check_form;
 use mod_quiz\local\access_rule_base;
 use mod_quiz\quiz_settings;
+use quizaccess_warmup\local\access;
 use quizaccess_warmup\local\gate;
 use quizaccess_warmup\local\settings;
 
@@ -72,7 +73,7 @@ class quizaccess_warmup extends access_rule_base {
     public function description() {
         $text = $this->gate()->describe();
         $context = $this->quizobj->get_context();
-        $manage = has_capability('quizaccess/warmup:manage', $context);
+        $manage = access::may('quizaccess/warmup:manage', $context);
         // The app and other programs expect a plain sentence.
         if (WS_SERVER || ($text === '' && !$manage)) {
             return $text;
@@ -86,7 +87,7 @@ class quizaccess_warmup extends access_rule_base {
             $url = new moodle_url('/mod/quiz/accessrule/warmup/edit.php', ['cmid' => $cmid]);
             $links[] = html_writer::link($url, get_string('editcards', 'quizaccess_warmup'));
         }
-        if (has_capability('quizaccess/warmup:viewreport', $context)) {
+        if (access::may('quizaccess/warmup:viewreport', $context)) {
             $url = new moodle_url('/mod/quiz/accessrule/warmup/report.php', ['cmid' => $cmid]);
             $links[] = html_writer::link($url, get_string('whoisready', 'quizaccess_warmup'));
         }

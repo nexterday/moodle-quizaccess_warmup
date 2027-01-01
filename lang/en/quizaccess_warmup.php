@@ -184,6 +184,7 @@ $string['privacy:metadata:answer'] = 'The first answer of somebody to a question
 $string['privacy:metadata:attempt'] = 'Number of the attempt that follows the warm-up.';
 $string['privacy:metadata:card'] = 'Cards, with the person who changed them last.';
 $string['privacy:metadata:cardid'] = 'The card.';
+$string['privacy:metadata:config'] = 'Texts in the own fields of the card, such as steps and explanations.';
 $string['privacy:metadata:content'] = 'Text of the card.';
 $string['privacy:metadata:correct'] = 'Whether it was right.';
 $string['privacy:metadata:exempt'] = 'Who may start without the warm-up, and why.';

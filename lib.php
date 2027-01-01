@@ -24,6 +24,8 @@
  */
 
 use quizaccess_warmup\form\card_form;
+use quizaccess_warmup\local\access;
+use quizaccess_warmup\local\cardfile;
 use quizaccess_warmup\local\cards;
 use quizaccess_warmup\local\cardtypes;
 use quizaccess_warmup\local\cardview;
@@ -32,7 +34,7 @@ use mod_quiz\quiz_settings;
 /**
  * Sends files of cards: pictures in texts, films and captions.
  *
- * Everybody who may attempt the quiz can read the cards, so the same people get the files.
+ * Files follow their card: what students cannot open at the moment, for example during an attempt, is not sent either.
  *
  * @param stdClass $course
  * @param stdClass $cm
@@ -44,25 +46,15 @@ use mod_quiz\quiz_settings;
  * @return bool false if there is no such file
  */
 function quizaccess_warmup_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    global $DB;
-    if ($context->contextlevel != CONTEXT_MODULE || !in_array($filearea, ['content', 'film'], true) || count($args) < 2) {
+    if (!$cm) {
         return false;
     }
     require_login($course, false, $cm);
-    if (!has_any_capability(['mod/quiz:attempt', 'mod/quiz:preview', 'quizaccess/warmup:manage'], $context)) {
+    $found = cardfile::find((object)['instance' => $cm->instance], $context, $filearea, $args);
+    if (!$found) {
         return false;
     }
-    $cardid = (int)array_shift($args);
-    if (!$DB->record_exists('quizaccess_warmup_card', ['id' => $cardid, 'quizid' => $cm->instance])) {
-        return false;
-    }
-    $name = array_pop($args);
-    $path = $args ? '/' . implode('/', $args) . '/' : '/';
-    $file = get_file_storage()->get_file($context->id, 'quizaccess_warmup', $filearea, $cardid, $path, $name);
-    if (!$file || $file->is_directory()) {
-        return false;
-    }
-    send_stored_file($file, null, 0, $forcedownload, $options);
+    send_stored_file($found->file, $found->lifetime, 0, $forcedownload, $options);
 }
 
 /**
@@ -74,7 +66,7 @@ function quizaccess_warmup_pluginfile($course, $cm, $context, $filearea, $args, 
 function quizaccess_warmup_output_fragment_preview(array $args): string {
     global $OUTPUT, $USER;
     $context = $args['context'];
-    require_capability('quizaccess/warmup:manage', $context);
+    access::demand('quizaccess/warmup:manage', $context);
     $cm = get_coursemodule_from_id('quiz', $context->instanceid, 0, false, MUST_EXIST);
     parse_str(core_text::substr((string)$args['data'], 0, 400000), $sent);
     $type = cardtypes::get(clean_param($args['type'], PARAM_ALPHANUMEXT));

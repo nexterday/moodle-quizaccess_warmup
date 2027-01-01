@@ -30,6 +30,7 @@ use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_value;
+use quizaccess_warmup\local\access;
 use quizaccess_warmup\local\cards;
 
 /**
@@ -59,7 +60,7 @@ class sort_cards extends external_api {
         [, $cm] = get_course_and_cm_from_cmid($cmid, 'quiz');
         $context = context_module::instance($cm->id);
         self::validate_context($context);
-        require_capability('quizaccess/warmup:manage', $context);
+        access::demand('quizaccess/warmup:manage', $context);
         (new cards((int)$cm->instance, $context))->sort($ids);
     }
 

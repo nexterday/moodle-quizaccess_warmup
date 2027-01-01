@@ -2,7 +2,9 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## [1.0.0] - 2027-01-02
+
+First release, as a beta: it has not been used with a real class yet.
 
 ### Added
 
@@ -26,4 +28,6 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Backup, restore and copies with cards, pictures and films, and with progress and exemptions if people are included.
 - A course reset, a deleted attempt and a deleted group also clear the notes of the warm-up that belong to them.
 - Export and deletion of personal data.
+- Files of cards follow the same rules as the cards: what is closed during an attempt is not sent.
+- Suspended staff have no access, also in courses that are open for guests.
 - Guides for teachers, administrators and developers of own kinds of cards.

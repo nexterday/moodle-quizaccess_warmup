@@ -25,9 +25,11 @@
 
 namespace quizaccess_warmup;
 
+use mod_quiz\quiz_settings;
 use PHPUnit\Framework\Attributes\CoversClass;
 use quizaccess_warmup\local\presets;
 use quizaccess_warmup\local\settings;
+use quizaccess_warmup\local\walk;
 
 defined('MOODLE_INTERNAL') || die();
 require_once(__DIR__ . '/quiz_testcase.php');
@@ -62,6 +64,38 @@ final class presets_test extends quiz_testcase {
         $this->assertArrayHasKey('exam', presets::all());
         set_config('presets', 'broken', 'quizaccess_warmup');
         $this->assertSame([], presets::own());
+    }
+
+    /**
+     * Each preset from the first attempt to the second: who is held up, who may skip, and what is asked at the end.
+     */
+    public function test_presets_from_start_to_end(): void {
+        $expected = [
+            'refresh' => ['', true, true],
+            'lab' => ['confirmfirst', true, false],
+            'exam' => ['', false, false],
+        ];
+        foreach ($expected as $key => [$problem, $again, $skip]) {
+            $settings = [];
+            foreach (presets::all()[$key]['values'] as $field => $value) {
+                $settings["warmup_$field"] = $value;
+            }
+            $this->setAdminUser();
+            $quiz = $this->create_quiz($settings + ['attempts' => 0]);
+            $card = $this->warmup->create_card(['quizid' => $quiz->id, 'everytime' => 1]);
+            $student = $this->create_student();
+            $this->setUser($student);
+            $walk = fn() => new walk(quiz_settings::create($quiz->id, $student->id), (int)$student->id);
+            $this->assertTrue($walk()->gate->blocks(), $key);
+            $this->assertFalse($walk()->skip(), $key);
+            $this->assertSame($problem, $walk()->finish([(int)$card->id], false), $key);
+            $this->assertSame('', $walk()->finish([(int)$card->id], true), $key);
+            $this->assertFalse($walk()->gate->blocks(), $key);
+            $this->finish_attempt($quiz, $student);
+            $this->setUser($student);
+            $this->assertSame($again, $walk()->gate->blocks(), $key);
+            $this->assertSame($skip, $walk()->skip(), $key);
+        }
     }
 
     /**

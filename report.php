@@ -46,7 +46,7 @@ editor::prepare_page($access, get_string('whoisready', 'quizaccess_warmup'));
 
 if ($remove) {
     require_sesskey();
-    require_capability('quizaccess/warmup:exempt', $access->context);
+    access::demand('quizaccess/warmup:exempt', $access->context);
     exemptions::remove($people, $remove);
     redirect($url, get_string('exemptremoved', 'quizaccess_warmup'), null, notification::NOTIFY_SUCCESS);
 }

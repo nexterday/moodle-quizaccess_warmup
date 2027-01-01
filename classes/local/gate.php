@@ -162,7 +162,9 @@ class gate {
         if (!empty($this->passes[$this->attempt]->timefinished)) {
             return true;
         }
-        return $this->settings->duty === settings::DUTY_ONCE && $this->is_later();
+        // Where once is enough, the number does not matter: after attempts were deleted it can be higher than the next one.
+        return $this->settings->duty === settings::DUTY_ONCE
+            && array_filter($this->passes, fn($pass) => $pass->timefinished && !$pass->skipped);
     }
 
     /**

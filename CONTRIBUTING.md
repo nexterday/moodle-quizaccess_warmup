@@ -15,7 +15,7 @@ make a big difference.
    `lang/en/quizaccess_warmup.php`, in alphabetical order.
 4. Add or update PHPUnit or Behat tests for what you changed.
 5. If you change `amd/src`, rebuild `amd/build` from your Moodle root with `npx grunt amd --root=mod/quiz/accessrule/warmup`.
-6. Update `CHANGELOG.md`, and `UPGRADING.md` if you change an API or the database.
+6. Update `CHANGELOG.md`. Name changes of the database and of the hook for own kinds of cards there.
 7. Open one pull request per change against `main`, with a descriptive title, and describe what it changes and how you
    tested it.
 

@@ -46,6 +46,7 @@ This is the strict setting. The teacher can also make the warm-up optional, or l
 - **Prove that somebody has read a card.** A least time per card can be set, but nobody can measure attention.
 - **Run in the Moodle app.** The app shows the address of the warm-up. People go through it in the browser and then start in the app.
 - **Start a quiz without a network.** Reading goes on, the start waits for the server.
+- **Not yet tried:** a real class, and a screen reader used by somebody who depends on it. Three hundred simulated students have gone through it at once without a fault ([figures](docs/TEST_PLAN.md#figures)).
 
 ## Set it up
 
@@ -73,6 +74,6 @@ Found a fault, or used it with a real class? Please [tell me how it went](https:
 
 | Version | Checks | Moodle | Licence |
 |:--|:--|:--|:--|
-| [1.0.0](CHANGELOG.md) | [Run on every change](https://github.com/nexterday/moodle-quizaccess_warmup/actions) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+| [1.0.0, beta](CHANGELOG.md) | [Run on every change](https://github.com/nexterday/moodle-quizaccess_warmup/actions) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
 
 Copyright 2027 [Nexterday](https://github.com/nexterday). Use at your own risk.

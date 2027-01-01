@@ -26,8 +26,10 @@
 namespace quizaccess_warmup\local;
 
 use cm_info;
+use context;
 use context_module;
 use mod_quiz\quiz_settings;
+use required_capability_exception;
 use stdClass;
 
 /**
@@ -67,8 +69,39 @@ class access {
     public static function page(stdClass $course, cm_info $cm, string $capability): self {
         global $USER;
         $context = context_module::instance($cm->id);
-        require_capability($capability, $context);
+        self::demand($capability, $context);
         return new self($course, $cm, $context, quiz_settings::create((int)$cm->instance, (int)$USER->id));
+    }
+
+    /**
+     * Whether the current user has a right in the quiz and still belongs to the course.
+     *
+     * Suspended staff keep their role, and a course that is open for guests lets them in again. Rights of this plugin need
+     * an active enrolment, or the right to see courses without one, as managers have.
+     *
+     * @param string $capability
+     * @param context $context
+     * @return bool
+     */
+    public static function may(string $capability, context $context): bool {
+        if (!has_capability($capability, $context)) {
+            return false;
+        }
+        $course = $context->get_course_context(false);
+        return !$course || is_viewing($course) || is_enrolled($course, null, '', true);
+    }
+
+    /**
+     * Stops people without a right. Rights of the quiz itself are checked as the quiz does it.
+     *
+     * @param string $capability
+     * @param context $context
+     */
+    public static function demand(string $capability, context $context): void {
+        require_capability($capability, $context);
+        if (str_starts_with($capability, 'quizaccess/') && !self::may($capability, $context)) {
+            throw new required_capability_exception($context, $capability, 'nopermissions', '');
+        }
     }
 
     /**

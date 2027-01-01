@@ -38,6 +38,7 @@ use core_privacy\local\request\transform;
 use core_privacy\local\request\user_preference_provider;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use quizaccess_warmup\local\cardview;
 use quizaccess_warmup\local\settings;
 use quizaccess_warmup\output\deckpage;
 use stdClass;
@@ -68,7 +69,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
             'quizid', 'userid', 'groupid', 'reason', 'usermodified', 'timecreated',
         ]), 'privacy:metadata:exempt');
         $collection->add_database_table('quizaccess_warmup_card', $text([
-            'quizid', 'title', 'content', 'usermodified', 'timecreated', 'timemodified',
+            'quizid', 'title', 'content', 'config', 'usermodified', 'timecreated', 'timemodified',
         ]), 'privacy:metadata:card');
         $collection->add_database_table('quizaccess_warmup', $text([
             'quizid', 'usermodified', 'timemodified',
@@ -224,9 +225,14 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
         $rows = $DB->get_records('quizaccess_warmup_card', ['quizid' => $quizid, 'usermodified' => $userid], 'sortorder, id');
         $writer = writer::with_context($context);
         $path = [get_string('pluginname', 'quizaccess_warmup')];
+        foreach ($rows as $row) {
+            $writer->export_area_files($path, 'quizaccess_warmup', 'content', $row->id);
+            $writer->export_area_files($path, 'quizaccess_warmup', 'film', $row->id);
+        }
         return array_map(fn(stdClass $row) => (object)[
             'title' => format_string($row->title, true, ['context' => $context]),
             'content' => $writer->rewrite_pluginfile_urls($path, 'quizaccess_warmup', 'content', $row->id, (string)$row->content),
+            'details' => array_diff_key(cardview::config($row), ['v' => 0]),
             'timecreated' => transform::datetime($row->timecreated),
             'timemodified' => transform::datetime($row->timemodified),
         ], array_values($rows));
