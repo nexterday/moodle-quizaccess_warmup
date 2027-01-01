@@ -33,6 +33,8 @@ import {init as initCards} from 'quizaccess_warmup/card';
 
 /** How often the form is compared with the preview. Editors tell about changes in different ways, so we look ourselves. */
 const LOOK_EVERY = 700;
+/** Milliseconds until a failed preview is asked for again. */
+const RETRY_AFTER = 5000;
 
 /**
  * Switches the preview between the width of a phone and that of a laptop.
@@ -129,6 +131,7 @@ export const initForm = () => {
     const offline = preview.querySelector('[data-region="offline"]');
     let shown = null;
     let busy = false;
+    let leaving = false;
 
     const read = () => {
         window.tinymce?.triggerSave();
@@ -137,7 +140,7 @@ export const initForm = () => {
         return data.toString();
     };
     const look = async() => {
-        if (busy || document.hidden) {
+        if (busy || leaving || document.hidden) {
             return;
         }
         const data = read();
@@ -165,8 +168,11 @@ export const initForm = () => {
             });
             offline.hidden = true;
         } catch (error) {
-            // Typing goes on, and the next change tries again. The text itself is only in the form.
+            // Typing goes on. The text itself is only in the form.
             offline.hidden = false;
+            setTimeout(() => {
+                shown = null;
+            }, RETRY_AFTER);
         }
         shown = data;
         busy = false;
@@ -174,6 +180,13 @@ export const initForm = () => {
     };
     preview.hidden = false;
     initWidth(preview);
+    // A preview asked for after "Save" would take the message "saved" out of the session before the next page can show it.
+    window.addEventListener('submit', (event) => {
+        leaving = event.target === form && !event.defaultPrevented;
+    });
+    window.addEventListener('pageshow', () => {
+        leaving = false;
+    });
     look();
     setInterval(look, LOOK_EVERY);
 };

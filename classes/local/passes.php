@@ -25,7 +25,9 @@
 
 namespace quizaccess_warmup\local;
 
+use context_module;
 use dml_write_exception;
+use quizaccess_warmup\event\warmup_finished;
 use stdClass;
 
 /**
@@ -79,5 +81,75 @@ class passes {
         $DB->update_record('quizaccess_warmup_pass', [
             'id' => $pass->id, 'timefinished' => $now, 'skipped' => (int)$skipped, 'timemodified' => $now,
         ]);
+        warmup_finished::create([
+            'objectid' => $pass->id,
+            'context' => context_module::instance(get_coursemodule_from_instance('quiz', $quizid, 0, false, MUST_EXIST)->id),
+            'relateduserid' => $userid,
+            'other' => ['quizid' => $quizid, 'attempt' => $attempt, 'skipped' => (int)$skipped],
+        ])->trigger();
+    }
+
+    /**
+     * Ids of the cards that are noted in a pass.
+     *
+     * @param stdClass $pass
+     * @return int[]
+     */
+    public static function seen(stdClass $pass): array {
+        $seen = json_decode((string)$pass->seen, true);
+        return is_array($seen) ? array_map('intval', array_filter($seen, 'is_scalar')) : [];
+    }
+
+    /**
+     * Stores the place in the deck.
+     *
+     * @param stdClass $pass
+     * @param int $cardid
+     * @param int[] $seen
+     * @return stdClass the changed pass
+     */
+    public static function note(stdClass $pass, int $cardid, array $seen): stdClass {
+        global $DB;
+        $pass->cardid = $cardid;
+        $pass->seen = json_encode(array_values($seen));
+        $pass->timemodified = \core\di::get(\core\clock::class)->time();
+        // Only these columns: another window may have finished the pass in the meantime.
+        $DB->update_record('quizaccess_warmup_pass', [
+            'id' => $pass->id, 'cardid' => $cardid, 'seen' => $pass->seen, 'timemodified' => $pass->timemodified,
+        ]);
+        return $pass;
+    }
+
+    /**
+     * Keeps the first answer to a card in this attempt, and counts the others.
+     *
+     * @param stdClass $pass
+     * @param int $cardid
+     * @param string $response
+     * @param bool $correct
+     */
+    public static function note_answer(stdClass $pass, int $cardid, string $response, bool $correct): void {
+        global $DB;
+        $key = ['cardid' => $cardid, 'userid' => $pass->userid, 'attempt' => $pass->attempt];
+        if (!$DB->record_exists('quizaccess_warmup_answer', $key)) {
+            try {
+                $DB->insert_record('quizaccess_warmup_answer', $key + [
+                    'quizid' => $pass->quizid, 'response' => $response, 'correct' => (int)$correct, 'tries' => 1,
+                    'timecreated' => \core\di::get(\core\clock::class)->time(),
+                ]);
+                return;
+            } catch (dml_write_exception $e) {
+                // A second window was faster. Everything else is a real fault.
+                if (!$DB->record_exists('quizaccess_warmup_answer', $key)) {
+                    throw $e;
+                }
+            }
+        }
+        $DB->execute(
+            'UPDATE {quizaccess_warmup_answer}
+                SET tries = tries + 1
+              WHERE cardid = :cardid AND userid = :userid AND attempt = :attempt',
+            $key
+        );
     }
 }

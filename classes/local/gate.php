@@ -166,13 +166,32 @@ class gate {
     }
 
     /**
+     * Whether the person only previews the quiz.
+     *
+     * @return bool
+     */
+    public function is_preview(): bool {
+        return $this->preview;
+    }
+
+    /**
+     * Whether there is a warm-up that the person can go through now, needed or not.
+     *
+     * @return bool
+     */
+    public function is_open(): bool {
+        return $this->settings->duty !== settings::DUTY_OFF
+            && !$this->preview && $this->cards > 0 && !$this->is_running() && !$this->is_done();
+    }
+
+    /**
      * Whether an attempt must not start yet.
      *
      * @return bool
      */
     public function blocks(): bool {
         return in_array($this->settings->duty, [settings::DUTY_ONCE, settings::DUTY_EACH], true)
-            && !$this->preview && !$this->exempt && $this->cards > 0 && !$this->is_running() && !$this->is_done();
+            && !$this->exempt && $this->is_open();
     }
 
     /**

@@ -1,0 +1,152 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/deck
+
+    All cards of a warm-up, with the start of the attempt at the end.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * cmid, sesskey, action, quizname, quizurl, starturl - Quiz and addresses.
+    * stores - Whether the place and the end are stored.
+    * preview - Whether staff look at it.
+    * done - Whether the warm-up was finished before.
+    * running - Whether an attempt is going on.
+    * editurl - Address of the editor for staff, can be empty.
+    * allurl - Address of all cards, when only some are needed.
+    * neededurl - Way back from there.
+    * canskip - Whether the warm-up can be left out.
+    * islist, otherlayout - Look of the page, and the number of the other one.
+    * all - Whether all cards are shown.
+    * mintime, wait - Least seconds per card, and seconds left in all.
+    * start - Place of the card to begin with.
+    * cards - Cards for the template "card", with number, seen and current.
+    * total - Number of cards.
+    * shown - Ids of the cards, with commas.
+    * lastcurrent - Whether the last page is shown first.
+    * confirmtext - Sentence to confirm, can be empty.
+    * obstacles - Reasons of the quiz against a start now.
+    * canstart - Whether the button can start the attempt.
+    * timelimit - Time limit as text, can be empty.
+
+    Example context (json):
+    {
+        "cmid": 12, "sesskey": "abc", "action": "#", "quizname": "Circuits", "quizurl": "#", "starturl": "#", "stores": true,
+        "preview": false, "done": false, "running": false, "editurl": "", "allurl": "", "neededurl": "", "canskip": false,
+        "islist": false, "otherlayout": 1, "all": false, "mintime": 0, "wait": 0, "start": 0, "total": 1, "shown": "4",
+        "lastcurrent": false, "confirmtext": "I have read the rules.", "obstacles": [], "canstart": true, "timelimit": "45 mins",
+        "cards": [{"id": 4, "type": "text", "typename": "Text", "icon": "fa-align-left", "title": "Before you begin",
+            "body": "<p>Use SI units.</p>", "solution": "", "number": 1, "seen": false, "current": true}]
+    }
+}}
+<div class="warmup warmup-page{{^islist}} is-deck{{/islist}}" data-region="warmup" data-cmid="{{cmid}}" data-start="{{start}}" data-mintime="{{mintime}}" data-wait="{{wait}}" data-shown="{{shown}}"{{#stores}} data-stores="1"{{/stores}}{{#all}} data-all="1"{{/all}}>
+    <div class="warmup-top">
+        <div>
+            <h2 class="warmup-heading">{{#str}}warmup, quizaccess_warmup{{/str}}</h2>
+            <p class="warmup-lead">
+                {{#preview}}{{#str}}leadpreview, quizaccess_warmup{{/str}}{{/preview}}
+                {{#stores}}{{#str}}leadneeded, quizaccess_warmup{{/str}}{{/stores}}
+                {{#done}}{{#str}}leaddone, quizaccess_warmup{{/str}}{{/done}}
+                {{#running}}{{#str}}leadrunning, quizaccess_warmup{{/str}}{{/running}}
+            </p>
+        </div>
+        <form method="post" action="{{action}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="layout" value="{{otherlayout}}">
+            {{#all}}<input type="hidden" name="all" value="1">{{/all}}
+            <button type="submit" class="btn btn-sm btn-outline-secondary" name="action" value="layout">
+                {{#islist}}<i class="fa fa-clone fa-fw" aria-hidden="true"></i> {{#str}}layoutdeckshort, quizaccess_warmup{{/str}}{{/islist}}
+                {{^islist}}<i class="fa fa-list fa-fw" aria-hidden="true"></i> {{#str}}layoutlistshort, quizaccess_warmup{{/str}}{{/islist}}
+            </button>
+        </form>
+    </div>
+    <div class="warmup-track" data-region="track" hidden>
+        <p class="warmup-count" data-region="count"></p>
+        <div class="warmup-line" aria-hidden="true">
+            {{#cards}}<span data-region="mark"></span>{{/cards}}<span data-region="mark"></span>
+        </div>
+    </div>
+    <ol class="warmup-deck" data-region="deck">
+        {{#cards}}
+        <li class="warmup-place{{#current}} is-current{{/current}}" data-card="{{id}}"{{#seen}} data-seen="1"{{/seen}}>
+            {{> quizaccess_warmup/card }}
+        </li>
+        {{/cards}}
+        <li class="warmup-place{{#lastcurrent}} is-current{{/lastcurrent}}" data-card="0">
+            <section class="warmup-card warmup-last" aria-labelledby="warmup-title-last">
+                <h3 class="warmup-title" id="warmup-title-last" tabindex="-1">{{#str}}ready, quizaccess_warmup{{/str}}</h3>
+                {{#obstacles}}<div class="warmup-obstacle">{{{text}}}</div>{{/obstacles}}
+                {{#canstart}}{{#timelimit}}<p>{{#str}}readytime, quizaccess_warmup, {{timelimit}}{{/str}}</p>{{/timelimit}}{{/canstart}}
+                {{#stores}}
+                <form method="post" action="{{action}}" data-region="finish">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="action" value="finish">
+                    <input type="hidden" name="shown" value="{{shown}}">
+                    {{#confirmtext}}
+                    <div class="form-check warmup-confirm">
+                        <input type="checkbox" class="form-check-input" name="confirmed" value="1" id="warmup-confirmed" required>
+                        <label class="form-check-label" for="warmup-confirmed">{{confirmtext}}</label>
+                    </div>
+                    {{/confirmtext}}
+                    <button type="submit" class="btn btn-primary btn-lg">{{#canstart}}{{#str}}startattempt, quizaccess_warmup{{/str}}{{/canstart}}{{^canstart}}{{#str}}finishonly, quizaccess_warmup{{/str}}{{/canstart}}</button>
+                    <p class="warmup-wait" data-region="wait" hidden></p>
+                </form>
+                {{/stores}}
+                {{#canstart}}
+                <form method="post" action="{{starturl}}" data-region="go"{{#stores}} hidden{{/stores}}>
+                    <input type="hidden" name="cmid" value="{{cmid}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <button type="submit" class="btn btn-primary btn-lg">{{#running}}{{#str}}continueattempt, quizaccess_warmup{{/str}}{{/running}}{{^running}}{{#str}}startattempt, quizaccess_warmup{{/str}}{{/running}}</button>
+                </form>
+                {{/canstart}}
+            </section>
+        </li>
+    </ol>
+    <div class="warmup-message" data-region="message" role="alert"></div>
+    <div class="warmup-nav" data-region="nav" hidden>
+        <button type="button" class="btn btn-secondary" data-action="back">{{#str}}back{{/str}}</button>
+        <button type="button" class="btn btn-primary" data-action="next">{{#str}}next{{/str}} <span data-region="seconds"></span></button>
+    </div>
+    <p class="warmup-links">
+        <a href="{{quizurl}}" data-region="quiz">{{#str}}backtoquiz, quizaccess_warmup{{/str}}</a>
+        {{#allurl}}<a href="{{allurl}}">{{#str}}showall, quizaccess_warmup{{/str}}</a>{{/allurl}}
+        {{#neededurl}}<a href="{{neededurl}}">{{#str}}showneeded, quizaccess_warmup{{/str}}</a>{{/neededurl}}
+        {{#editurl}}<a href="{{editurl}}">{{#str}}editcards, quizaccess_warmup{{/str}}</a>{{/editurl}}
+    </p>
+    {{#canskip}}
+    <form method="post" action="{{action}}" class="warmup-skip">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <button type="submit" class="btn btn-link p-0" name="action" value="skip">{{#str}}skipthistime, quizaccess_warmup{{/str}}</button>
+    </form>
+    {{/canskip}}
+    {{! The script needs these texts when there is no network to load them. }}
+    <div hidden data-region="texts">
+        <span data-text="count">{{#str}}cardof, quizaccess_warmup, {"place": "%1", "total": "{{total}}"}{{/str}}</span>
+        <span data-text="last">{{#str}}lastcard, quizaccess_warmup{{/str}}</span>
+        <span data-text="wait">{{#str}}waitfirst, quizaccess_warmup, %1{{/str}}</span>
+        <span data-text="confirmfirst">{{#str}}confirmfirst, quizaccess_warmup{{/str}}</span>
+        <span data-text="noanswer">{{#str}}noanswer, quizaccess_warmup{{/str}}</span>
+        <span data-text="answeroffline">{{#str}}answeroffline, quizaccess_warmup{{/str}}</span>
+        <span data-text="startoffline">{{#str}}startoffline, quizaccess_warmup{{/str}}</span>
+        <span data-text="loggedout">{{#str}}loggedout, quizaccess_warmup{{/str}}</span>
+        <span data-text="reload">{{#str}}reloadpage, quizaccess_warmup{{/str}}</span>
+    </div>
+</div>
