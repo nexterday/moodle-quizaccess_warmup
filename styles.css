@@ -263,6 +263,163 @@ Styles of the quiz warm-up. All of them stay inside of the class "warmup".
     margin-bottom: .25rem;
 }
 
+/* The deck of the learner. */
+.warmup-page {
+    margin-inline: auto;
+    max-width: 46rem;
+    /* A card that slides in must not make a phone scroll sideways. */
+    overflow-x: clip;
+}
+
+.warmup-top {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.warmup .warmup-heading {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.warmup-lead,
+.warmup-count {
+    color: var(--wu-soft);
+    margin: 0;
+}
+
+.warmup-count {
+    font-size: .9375rem;
+    margin-bottom: .375rem;
+}
+
+.warmup-line {
+    display: flex;
+    gap: .25rem;
+    margin-bottom: 1rem;
+}
+
+.warmup-line span {
+    background: var(--wu-line);
+    border-radius: 2px;
+    flex: 1;
+    height: 4px;
+}
+
+.warmup-line .is-done,
+.warmup-line .is-here {
+    background: var(--wu-accent);
+}
+
+.warmup-line .is-here {
+    opacity: .6;
+}
+
+.warmup-deck {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Without scripts all cards stay in view. With them, only one; should the script not arrive, the rest appears after a while. */
+.jsenabled .warmup-page.is-deck .warmup-place:not(.is-current) {
+    animation: warmup-reveal 0s 10s forwards;
+    margin-top: -1rem;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.jsenabled .warmup-page.is-ready .warmup-place:not(.is-current) {
+    display: none;
+}
+
+@keyframes warmup-reveal {
+    to {
+        margin-top: 0;
+        max-height: none;
+        overflow: visible;
+        visibility: visible;
+    }
+}
+
+/* The edges of the cards that wait below. */
+.warmup-page.is-ready .warmup-deck {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.warmup-page.is-ready .warmup-place > .warmup-card {
+    min-height: 18rem;
+    position: relative;
+    z-index: 2;
+}
+
+.warmup-page.is-ready .warmup-deck::before,
+.warmup-page.is-ready .warmup-deck::after {
+    background: var(--wu-card);
+    border: 1px solid var(--wu-line);
+    border-radius: var(--wu-radius);
+    content: "";
+    inset: auto .75rem -.5rem;
+    height: 3rem;
+    opacity: min(1, var(--wu-below, 0));
+    position: absolute;
+    z-index: 1;
+}
+
+.warmup-page.is-ready .warmup-deck::after {
+    inset: auto 1.5rem -1rem;
+    opacity: max(0, var(--wu-below, 0) - 1);
+    z-index: 0;
+}
+
+.warmup-nav {
+    display: flex;
+    gap: .75rem;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+.warmup-nav .btn {
+    min-height: 2.75rem;
+    min-width: 7rem;
+}
+
+.warmup-confirm {
+    margin-bottom: 1rem;
+}
+
+.warmup-obstacle {
+    margin-bottom: .75rem;
+}
+
+.warmup-wait {
+    color: var(--wu-soft);
+    margin: .5rem 0 0;
+}
+
+.warmup-message:not(:empty) {
+    background: var(--wu-other-soft);
+    border-inline-start: 4px solid var(--wu-other);
+    border-radius: .5rem;
+    margin-top: 1.5rem;
+    padding: .75rem 1rem;
+}
+
+.warmup-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    margin: 1.5rem 0 0;
+}
+
 /* Editor. */
 .warmup-head,
 .warmup-previewhead {

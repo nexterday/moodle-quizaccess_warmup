@@ -70,7 +70,23 @@ class quizaccess_warmup extends access_rule_base {
 
     #[\Override]
     public function description() {
-        return $this->gate()->describe();
+        $text = $this->gate()->describe();
+        $context = $this->quizobj->get_context();
+        $manage = has_capability('quizaccess/warmup:manage', $context);
+        // The app and other programs expect a plain sentence.
+        if (WS_SERVER || ($text === '' && !$manage)) {
+            return $text;
+        }
+        $cmid = (int)$this->quizobj->get_cmid();
+        $links = [];
+        if ($text !== '') {
+            $links[] = html_writer::link(gate::deck_url($cmid), get_string('readcards', 'quizaccess_warmup'));
+        }
+        if ($manage) {
+            $url = new moodle_url('/mod/quiz/accessrule/warmup/edit.php', ['cmid' => $cmid]);
+            $links[] = html_writer::link($url, get_string('editcards', 'quizaccess_warmup'));
+        }
+        return ($text !== '' ? $text : get_string('describenone', 'quizaccess_warmup')) . ' ' . implode(' · ', $links);
     }
 
     /**

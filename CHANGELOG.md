@@ -13,3 +13,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Cards can be moved, duplicated and copied from other quizzes, with their pictures.
 - Presets for the settings, own presets of the site, and defaults that the site can lock.
 - Hook for other plugins to add kinds of cards.
+- Deck for students: one card at a time with buttons, arrow keys or swiping, or all as a list. The last card starts the attempt.
+- The place is kept after a reload and on another device. Cards that a teacher adds in the meantime are shown before the start.
+- Questions are judged at once, never block, and only the first answer is stored.
+- Least time per card, counted on the server, and a sentence to confirm.
+- Cards can be read without a network; only the start waits for the server.

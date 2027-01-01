@@ -89,3 +89,32 @@ A quiz "Circuits" with two questions, a warm-up of two cards that is needed once
 - [ ] TP-41 Give a student extra time. The card *Rules of this quiz* shows this student the own time. (automatic)
 - [ ] TP-42 Open `edit.php` and `copy.php` with the number of the quiz as a student and as a teacher without editing rights. Both say that you have no
   permission. (automatic)
+- [ ] TP-43 Type in a card and press *Save the card* at once, ten times. Each time the next page says "The card was saved". (automatic)
+
+## The deck
+
+- [ ] TP-50 As `s001`, open the quiz, follow *Read the cards* and go through all nine cards with *Next*. On the last one tick the sentence and press
+  *Start the attempt*. The quiz begins, or asks for its own confirmation first if it has a time limit. (automatic)
+- [ ] TP-51 The same with the arrow keys, and on a phone by swiping. In a field for an answer the arrow keys move the cursor, not the card.
+- [ ] TP-52 Stop at card 4, close the browser, and open the quiz on a phone. You are at card 4. (automatic)
+- [ ] TP-53 Open the deck in two windows and go on in both. No card that was seen in one of them is lost, and finishing in both makes one entry in
+  the log. (automatic)
+- [ ] TP-54 Answer a question wrongly, then rightly. Both times you read why, nothing blocks, and only the first answer is stored. (automatic)
+- [ ] TP-55 Look at the source of the page before answering. The right answer and the explanation are not in it. (automatic)
+- [ ] TP-56 Set 20 seconds per card. *Next* counts down. Change the clock of the computer or send the end of the warm-up by hand: the server refuses
+  until the time of all cards is over. (automatic)
+- [ ] TP-57 While a student is at the last card, add a card as teacher. The student is led to the new one before the start. Delete a card instead:
+  the student goes on without noticing. (automatic)
+- [ ] TP-58 Switch the warm-up off, or delete its last card, while a student is in it. The last button leads to the quiz. (automatic)
+- [ ] TP-59 Turn the network off at card 3 and go on. All cards can be read, a question says that it could not be checked, and the start says that no
+  time is running. Turn the network on: the start works.
+- [ ] TP-60 The same with a server that accepts and never answers, and one that answers 503. After 12 seconds at the latest there is a sentence.
+- [ ] TP-61 Log out in a second window and go on in the first. You read that you are logged out, and are not thrown out of the page.
+- [ ] TP-62 Turn scripts off. All cards are a list, questions can be checked, and the start needs one more click. (automatic)
+- [ ] TP-63 Let the quiz open tomorrow. The cards can be read today, and the last one says when the quiz opens instead of a start. (automatic)
+- [ ] TP-64 Set *Full screen pop-up with some JavaScript security*. The last card leads to the page of the quiz, where the window opens. (automatic)
+- [ ] TP-65 After the first attempt with *Before each attempt*, only the cards marked *Show before each attempt* come. *Show all cards* opens the rest.
+  (automatic)
+- [ ] TP-66 Choose *Show as a list*. The choice holds in the next quiz and on other devices.
+- [ ] TP-67 As `teacher`, open the deck. It says that nothing is stored, and that is so. (automatic)
+- [ ] TP-68 Ask the system for less motion. Cards and flashcards change without sliding or turning.

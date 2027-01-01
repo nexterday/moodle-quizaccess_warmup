@@ -72,6 +72,10 @@ class editor implements named_templatable, renderable {
         $PAGE->set_secondary_active_tab('modulepage');
         $PAGE->add_body_class('limitedwidth-off');
         $PAGE->navbar->add($title);
+        // Moodle 5.3 adds a bar with "Next" for the next activity. Beside a deck of cards it leads people out by mistake.
+        if (method_exists($PAGE, 'set_show_navigation_footer')) {
+            $PAGE->set_show_navigation_footer(false);
+        }
     }
 
     #[\Override]

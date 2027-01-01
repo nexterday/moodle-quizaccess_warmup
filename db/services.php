@@ -26,6 +26,27 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
+    'quizaccess_warmup_check_answer' => [
+        'classname' => 'quizaccess_warmup\external\check_answer',
+        'description' => 'Judges an answer of the current user on a warm-up card.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'mod/quiz:attempt',
+    ],
+    'quizaccess_warmup_finish' => [
+        'classname' => 'quizaccess_warmup\external\finish',
+        'description' => 'Ends the warm-up of the current user.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'mod/quiz:attempt',
+    ],
+    'quizaccess_warmup_save_place' => [
+        'classname' => 'quizaccess_warmup\external\save_place',
+        'description' => 'Keeps the place of the current user in the warm-up.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'mod/quiz:attempt',
+    ],
     'quizaccess_warmup_sort_cards' => [
         'classname' => 'quizaccess_warmup\external\sort_cards',
         'description' => 'Stores the order of the warm-up cards of a quiz.',
