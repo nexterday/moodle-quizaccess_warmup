@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/card_slip
+
+    Inner part of a card with a slip to find. Which step is wrong is not in the page.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * id - Id of the card.
+    * cmid - Course module id of the quiz.
+    * sesskey - Session key.
+    * preview - Whether teachers look at it. Then nothing can be sent.
+    * content - The task as HTML.
+    * steps - Steps with number and text as HTML.
+
+    Example context (json):
+    {
+        "id": 4,
+        "cmid": 12,
+        "sesskey": "abc",
+        "preview": false,
+        "content": "<p>Two resistors of 20 ohm in parallel. What is the total?</p>",
+        "steps": [
+            {"number": 1, "text": "<p>1/R = 1/20 + 1/20</p>"},
+            {"number": 2, "text": "<p>R = 40 ohm</p>"}
+        ]
+    }
+}}
+{{{content}}}
+<form class="warmup-slip" method="post" action="{{config.wwwroot}}/mod/quiz/accessrule/warmup/deck.php" data-warmup-question="{{id}}"{{#preview}} data-preview="1"{{/preview}}>
+    <input type="hidden" name="cmid" value="{{cmid}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="action" value="answer">
+    <input type="hidden" name="card" value="{{id}}">
+    <p class="warmup-ask">{{#str}}slip_ask, quizaccess_warmup{{/str}}</p>
+    <ol class="warmup-slipsteps">
+        {{#steps}}
+        <li>
+            <div id="warmup-{{id}}-step-{{number}}">{{{text}}}</div>
+            <button type="submit" class="btn btn-sm btn-secondary" name="response" value="{{number}}" aria-describedby="warmup-{{id}}-step-{{number}}"{{#preview}} disabled{{/preview}}>{{#str}}slip_here, quizaccess_warmup{{/str}}</button>
+        </li>
+        {{/steps}}
+    </ol>
+</form>

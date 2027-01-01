@@ -1,0 +1,130 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/editor
+
+    The cards of a quiz for teachers, with a preview of all of them.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * cmid - Course module id of the quiz.
+    * action - Address the buttons send to.
+    * sesskey - Session key.
+    * quizname - Name of the quiz.
+    * quizurl - Address of the quiz.
+    * settingsurl - Address of the quiz settings.
+    * cansettings - Whether the person may open them.
+    * copyurl - Address of the page that copies cards.
+    * duty - How the warm-up is asked for.
+    * notes - Notes with text.
+    * hascards - Whether there are cards.
+    * cards - Cards in their order.
+    * previews - The same cards as learners see them.
+    * types - Kinds that can be added, with name, hint, icon and url.
+    * full - Whether no card can be added.
+    * max - Most cards in one quiz.
+
+    Example context (json):
+    {
+        "cmid": 12,
+        "action": "https://example.com/mod/quiz/accessrule/warmup/edit.php?cmid=12",
+        "sesskey": "abc",
+        "quizname": "Circuits",
+        "quizurl": "https://example.com/mod/quiz/view.php?id=12",
+        "settingsurl": "https://example.com/course/modedit.php?update=12",
+        "cansettings": true,
+        "copyurl": "https://example.com/mod/quiz/accessrule/warmup/copy.php?cmid=12",
+        "duty": "Needed once",
+        "notes": [],
+        "hascards": true,
+        "cards": [
+            {"id": 4, "number": 1, "title": "Ohm's law", "typename": "Text", "icon": "fa-align-left", "known": true,
+             "everytime": true, "inpanel": false, "first": true, "last": true, "editurl": "https://example.com/edit.php?card=4"}
+        ],
+        "previews": [
+            {"id": 4, "type": "text", "typename": "Text", "icon": "fa-align-left", "title": "Ohm's law", "body": "<p>U = R · I</p>", "solution": ""}
+        ],
+        "types": [
+            {"name": "Text", "hint": "A text with pictures.", "icon": "fa-align-left", "url": "https://example.com/edit.php?add=text"}
+        ],
+        "full": false,
+        "max": 30
+    }
+}}
+<div class="warmup warmup-editor" data-warmup-editor="{{cmid}}">
+    <div class="warmup-head">
+        <div>
+            <h2>{{#str}}editcards, quizaccess_warmup{{/str}}</h2>
+            <p class="mb-0"><a href="{{quizurl}}">{{quizname}}</a> · {{duty}}{{#cansettings}} · <a href="{{settingsurl}}">{{#str}}quizsettings, quizaccess_warmup{{/str}}</a>{{/cansettings}}</p>
+        </div>
+        {{^full}}<a class="btn btn-secondary" href="{{copyurl}}">{{#str}}copycards, quizaccess_warmup{{/str}}</a>{{/full}}
+    </div>
+    {{#notes}}<p class="warmup-hint"><i class="fa fa-circle-info fa-fw" aria-hidden="true"></i> {{text}}</p>{{/notes}}
+    <p class="warmup-note">{{#str}}publicnote, quizaccess_warmup{{/str}}</p>
+
+    <div class="warmup-columns">
+        <section aria-labelledby="warmup-list-title">
+            <h3 class="warmup-section" id="warmup-list-title">{{#str}}cards, quizaccess_warmup{{/str}}</h3>
+            {{^hascards}}<p>{{#str}}nocards, quizaccess_warmup{{/str}}</p>{{/hascards}}
+            <ol class="warmup-list" data-region="list">
+                {{#cards}}
+                <li class="warmup-row" data-id="{{id}}" data-name="{{title}}">
+                    <span class="warmup-handle" data-region="handle" hidden>{{> core/drag_handle }}</span>
+                    <span class="warmup-rowicon"><i class="fa {{icon}} fa-fw" aria-hidden="true"></i></span>
+                    <span class="warmup-rowtext">
+                        {{#known}}<a href="{{editurl}}">{{title}}</a>{{/known}}{{^known}}{{title}}{{/known}}
+                        <small>{{typename}}{{#everytime}} · {{#str}}everytimeshort, quizaccess_warmup{{/str}}{{/everytime}}{{#inpanel}} · {{#str}}inpanelshort, quizaccess_warmup{{/str}}{{/inpanel}}</small>
+                    </span>
+                    <form method="post" action="{{action}}" class="warmup-rowbuttons">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="card" value="{{id}}">
+                        <button class="btn btn-icon" name="action" value="up" title="{{#str}}moveup{{/str}}" aria-label="{{#str}}moveup{{/str}}: {{title}}"{{#first}} disabled{{/first}}><i class="fa fa-arrow-up" aria-hidden="true"></i></button>
+                        <button class="btn btn-icon" name="action" value="down" title="{{#str}}movedown{{/str}}" aria-label="{{#str}}movedown{{/str}}: {{title}}"{{#last}} disabled{{/last}}><i class="fa fa-arrow-down" aria-hidden="true"></i></button>
+                        <button class="btn btn-icon" name="action" value="duplicate" title="{{#str}}duplicate{{/str}}" aria-label="{{#str}}duplicate{{/str}}: {{title}}"{{#full}} disabled{{/full}}><i class="fa fa-copy" aria-hidden="true"></i></button>
+                        <button class="btn btn-icon" name="action" value="delete" title="{{#str}}delete{{/str}}" aria-label="{{#str}}delete{{/str}}: {{title}}"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                    </form>
+                </li>
+                {{/cards}}
+            </ol>
+            {{#full}}<p>{{#str}}toomanycards, quizaccess_warmup, {{max}}{{/str}}</p>{{/full}}
+            {{^full}}
+            <h3 class="warmup-section">{{#str}}addcard, quizaccess_warmup{{/str}}</h3>
+            <ul class="warmup-types">
+                {{#types}}
+                <li><a href="{{url}}"><i class="fa {{icon}} fa-fw" aria-hidden="true"></i><span><strong>{{name}}</strong><small>{{hint}}</small></span></a></li>
+                {{/types}}
+            </ul>
+            {{/full}}
+        </section>
+        {{#hascards}}
+        <section class="warmup-preview" aria-labelledby="warmup-preview-title" data-region="preview">
+            <div class="warmup-previewhead">
+                <h3 class="warmup-section" id="warmup-preview-title">{{#str}}preview, quizaccess_warmup{{/str}}</h3>
+                {{> quizaccess_warmup/width }}
+            </div>
+            <div class="warmup-screen" data-region="screen">{{#previews}}{{> quizaccess_warmup/card }}{{/previews}}</div>
+        </section>
+        {{/hascards}}
+    </div>
+</div>
+{{#js}}
+require(['quizaccess_warmup/editor'], (editor) => editor.initList());
+{{/js}}

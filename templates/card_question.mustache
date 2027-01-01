@@ -1,0 +1,77 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/card_question
+
+    Inner part of a small question. The right answer is not in the page.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * id - Id of the card.
+    * cmid - Course module id of the quiz.
+    * sesskey - Session key.
+    * preview - Whether teachers look at it. Then nothing can be sent.
+    * content - The question as HTML.
+    * isnumber - Whether a number is asked for.
+    * unit - Unit behind the number.
+    * options - Answers to choose from, with value, id and label as HTML.
+
+    Example context (json):
+    {
+        "id": 4,
+        "cmid": 12,
+        "sesskey": "abc",
+        "preview": false,
+        "content": "<p>Which quantity is measured in ohm?</p>",
+        "isnumber": false,
+        "unit": "",
+        "options": [
+            {"value": "0", "id": "warmup-4-0", "label": "Resistance"},
+            {"value": "1", "id": "warmup-4-1", "label": "Current"}
+        ]
+    }
+}}
+<form class="warmup-question" method="post" action="{{config.wwwroot}}/mod/quiz/accessrule/warmup/deck.php" data-warmup-question="{{id}}"{{#preview}} data-preview="1"{{/preview}} autocomplete="off">
+    <input type="hidden" name="cmid" value="{{cmid}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="action" value="answer">
+    <input type="hidden" name="card" value="{{id}}">
+    {{#isnumber}}
+        {{{content}}}
+        <label class="form-label" for="warmup-{{id}}-number">{{#str}}youranswer, quizaccess_warmup{{/str}}</label>
+        <div class="warmup-number">
+            <input type="text" class="form-control" id="warmup-{{id}}-number" name="response" maxlength="60" inputmode="text" required dir="ltr">
+            {{#unit}}<span>{{unit}}</span>{{/unit}}
+        </div>
+    {{/isnumber}}
+    {{^isnumber}}
+        <div role="radiogroup" aria-labelledby="warmup-{{id}}-ask">
+            <div class="warmup-asked" id="warmup-{{id}}-ask">{{{content}}}</div>
+            {{#options}}
+            <div class="form-check warmup-option">
+                <input type="radio" class="form-check-input" name="response" id="{{id}}" value="{{value}}" required>
+                <label class="form-check-label" for="{{id}}">{{{label}}}</label>
+            </div>
+            {{/options}}
+        </div>
+    {{/isnumber}}
+    <button type="submit" class="btn btn-secondary"{{#preview}} disabled{{/preview}}>{{#str}}checkanswer, quizaccess_warmup{{/str}}</button>
+</form>

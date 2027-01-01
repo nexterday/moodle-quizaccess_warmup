@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/card
+
+    One card: kind, title and the inner part.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * id - Id of the card, 0 while it is being written.
+    * type - Key of the kind.
+    * typename - Name of the kind.
+    * icon - Class of the icon.
+    * title - Title as HTML.
+    * body - Inner part as HTML, made by the template of the kind.
+    * solution - What people read after an answer, only for teachers.
+
+    Example context (json):
+    {
+        "id": 4,
+        "type": "text",
+        "typename": "Text",
+        "icon": "fa-align-left",
+        "title": "Before you begin",
+        "body": "<p>Use SI units in all answers.</p>",
+        "solution": ""
+    }
+}}
+<article class="warmup-card" data-warmup-card="{{id}}" data-type="{{type}}" aria-labelledby="warmup-title-{{id}}">
+    <p class="warmup-kind"><i class="fa {{icon}} fa-fw" aria-hidden="true"></i> {{typename}}</p>
+    <h3 class="warmup-title" id="warmup-title-{{id}}" tabindex="-1">{{{title}}}</h3>
+    <div class="warmup-body">{{{body}}}</div>
+    <div class="warmup-result" data-region="result" aria-live="polite">{{{solution}}}</div>
+</article>

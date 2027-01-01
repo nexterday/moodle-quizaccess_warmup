@@ -29,6 +29,8 @@ use context;
 use context_course;
 use context_module;
 use core_text;
+use html_writer;
+use moodle_url;
 use MoodleQuickForm;
 use stdClass;
 
@@ -67,6 +69,9 @@ class settings {
 
     /** Columns that belong to the form. */
     public const FIELDS = ['duty', 'allowskip', 'mintime', 'confirmtext', 'panel', 'layout', 'mixed', 'sharing'];
+
+    /** Fields that are not folded away, as long as the site does not want it otherwise. */
+    public const IN_VIEW = ['duty', 'allowskip'];
 
     /**
      * Values of a plain site, used wherever the site has not chosen its own.
@@ -152,26 +157,118 @@ class settings {
     }
 
     /**
+     * Choices of all fields except the sentence to confirm.
+     *
+     * @return array[] choices by field
+     */
+    public static function choices(): array {
+        $yesno = [get_string('no'), get_string('yes')];
+        $seconds = [0 => get_string('mintimeoff', 'quizaccess_warmup')];
+        foreach ([5, 10, 15, 20, 30, 45, self::MAX_MINTIME] as $value) {
+            $seconds[$value] = get_string('numseconds', '', $value);
+        }
+        return [
+            'duty' => self::duty_options(),
+            'allowskip' => $yesno,
+            'mintime' => $seconds,
+            'panel' => $yesno,
+            'layout' => [get_string('layoutdeck', 'quizaccess_warmup'), get_string('layoutlist', 'quizaccess_warmup')],
+            'mixed' => $yesno,
+            'sharing' => [
+                get_string('sharingnone', 'quizaccess_warmup'),
+                get_string('sharingcourse', 'quizaccess_warmup'),
+                get_string('sharingcategory', 'quizaccess_warmup'),
+            ],
+        ];
+    }
+
+    /**
+     * What the site has chosen as the default.
+     *
+     * @return stdClass
+     */
+    public static function site_defaults(): stdClass {
+        return self::clean(array_intersect_key((array)get_config('quizaccess_warmup'), self::DEFAULTS));
+    }
+
+    /**
+     * Fields that the site has locked. They have the default of the site in every quiz that is saved.
+     *
+     * @return string[]
+     */
+    public static function locked(): array {
+        $config = get_config('quizaccess_warmup');
+        return array_values(array_filter(self::FIELDS, fn($field) => !empty($config->{$field . '_locked'})));
+    }
+
+    /**
      * Adds the fields to the quiz form.
      *
-     * Somebody who may edit the quiz but not its warm-up sees the present choice and no fields. Then nothing is sent, and
-     * {@see self::save()} leaves the stored values alone.
+     * Somebody who may edit the quiz but not its warm-up gets no fields. Then nothing is sent, and {@see self::save()} leaves
+     * the stored values alone.
      *
      * @param MoodleQuickForm $mform
      * @param context $context of the quiz, or of the course while the quiz does not exist yet
+     * @param int $cmid the quiz, 0 while it does not exist yet
      */
-    public static function add_form_fields(MoodleQuickForm $mform, context $context): void {
+    public static function add_form_fields(MoodleQuickForm $mform, context $context, int $cmid): void {
+        global $PAGE;
         if (!has_capability('quizaccess/warmup:manage', $context)) {
             return;
         }
-        $mform->addElement('select', 'warmup_duty', get_string('warmup', 'quizaccess_warmup'), self::duty_options());
-        $mform->addHelpButton('warmup_duty', 'warmup', 'quizaccess_warmup');
-        $mform->setDefault('warmup_duty', self::DEFAULTS['duty']);
+        $presets = presets::all();
+        $choices = ['' => get_string('choosepreset', 'quizaccess_warmup')];
+        $choices += array_map(fn($preset) => s($preset['name'] . ($preset['hint'] ? ': ' . $preset['hint'] : '')), $presets);
+        $mform->addElement('select', 'warmup_preset', get_string('preset', 'quizaccess_warmup'), $choices);
+        $mform->addHelpButton('warmup_preset', 'preset', 'quizaccess_warmup');
+        self::add_fields($mform);
+        if ($cmid) {
+            $link = html_writer::link(
+                new moodle_url('/mod/quiz/accessrule/warmup/edit.php', ['cmid' => $cmid]),
+                get_string('editcards', 'quizaccess_warmup')
+            );
+        }
+        $mform->addElement('static', 'warmup_cards', get_string('cards', 'quizaccess_warmup'), $link
+            ?? get_string('cardslater', 'quizaccess_warmup'));
+        $mform->hideIf('warmup_cards', 'warmup_duty', 'eq', self::DUTY_OFF);
+        // The values are data of the page and not arguments, because own presets can make them long.
+        $mform->addElement('html', html_writer::div('', 'd-none', [
+            'data-warmup-presets' => json_encode(array_map(fn($preset) => $preset['values'], $presets)),
+        ]));
+        $PAGE->requires->js_call_amd('quizaccess_warmup/presets', 'init');
+    }
 
-        $mform->addElement('selectyesno', 'warmup_allowskip', get_string('allowskip', 'quizaccess_warmup'));
-        $mform->addHelpButton('warmup_allowskip', 'allowskip', 'quizaccess_warmup');
-        $mform->setDefault('warmup_allowskip', self::DEFAULTS['allowskip']);
-        $mform->hideIf('warmup_allowskip', 'warmup_duty', 'neq', self::DUTY_EACH);
+    /**
+     * Adds the fields themselves, with the defaults, folded fields and locks of the site.
+     *
+     * @param MoodleQuickForm $mform
+     */
+    public static function add_fields(MoodleQuickForm $mform): void {
+        $defaults = self::site_defaults();
+        $config = get_config('quizaccess_warmup');
+        $choices = self::choices();
+        foreach (self::FIELDS as $field) {
+            $name = 'warmup_' . $field;
+            $label = get_string($field, 'quizaccess_warmup');
+            if (isset($choices[$field])) {
+                $mform->addElement('select', $name, $label, $choices[$field]);
+            } else {
+                $mform->addElement('text', $name, $label, ['size' => 60, 'maxlength' => self::MAX_CONFIRMTEXT]);
+                $mform->setType($name, PARAM_RAW_TRIMMED);
+            }
+            $mform->addHelpButton($name, $field, 'quizaccess_warmup');
+            $mform->setDefault($name, $defaults->$field);
+            $mform->setAdvanced($name, (bool)($config->{$field . '_adv'} ?? !in_array($field, self::IN_VIEW, true)));
+            if ($field === 'allowskip') {
+                $mform->hideIf($name, 'warmup_duty', 'neq', self::DUTY_EACH);
+            } else if ($field !== 'duty') {
+                $mform->hideIf($name, 'warmup_duty', 'eq', self::DUTY_OFF);
+            }
+        }
+        foreach (self::locked() as $field) {
+            $mform->setConstant('warmup_' . $field, $defaults->$field);
+            $mform->freeze('warmup_' . $field);
+        }
     }
 
     /**
@@ -207,7 +304,9 @@ class settings {
             return;
         }
         $existing = $DB->get_record('quizaccess_warmup', ['quizid' => $quiz->id]);
-        $record = self::clean($sent + (array)$existing);
+        // A lock of the site also holds for what web services and scripts send.
+        $locked = array_intersect_key((array)self::site_defaults(), array_flip(self::locked()));
+        $record = self::clean($locked + $sent + (array)$existing);
         if (!$existing && $record->duty === self::DUTY_OFF) {
             return;
         }

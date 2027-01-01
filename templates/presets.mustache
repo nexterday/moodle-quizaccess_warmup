@@ -1,0 +1,59 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/presets
+
+    Presets of the site.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * hasrows - Whether the site has own presets.
+    * rows - Presets with key, name and duty.
+    * action - Address the buttons send to.
+    * sesskey - Session key.
+
+    Example context (json):
+    {
+        "hasrows": true,
+        "rows": [
+            {"key": "siteabc", "name": "Workshop machines", "duty": "Before each attempt"}
+        ],
+        "action": "https://example.com/presets.php",
+        "sesskey": "abc"
+    }
+}}
+<div class="warmup">
+    <p>{{#str}}presetsintro, quizaccess_warmup{{/str}}</p>
+    {{#hasrows}}
+    <ul class="warmup-list">
+        {{#rows}}
+        <li class="warmup-row">
+            <span class="warmup-rowtext">{{name}} <small>{{duty}}</small></span>
+            <form method="post" action="{{action}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <button class="btn btn-sm btn-secondary" name="delete" value="{{key}}" aria-label="{{#str}}delete{{/str}}: {{name}}">{{#str}}delete{{/str}}</button>
+            </form>
+        </li>
+        {{/rows}}
+    </ul>
+    {{/hasrows}}
+    <h3 class="warmup-section">{{#str}}addpreset, quizaccess_warmup{{/str}}</h3>
+</div>
