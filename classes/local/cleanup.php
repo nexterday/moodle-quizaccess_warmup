@@ -70,9 +70,14 @@ class cleanup {
             return;
         }
         $attempt = $event->get_record_snapshot('quiz_attempts', $event->objectid);
-        $key = ['quizid' => $quizid, 'userid' => $event->relateduserid, 'attempt' => $attempt->attempt];
-        $DB->delete_records('quizaccess_warmup_answer', $key);
-        $DB->delete_records('quizaccess_warmup_pass', $key);
+        $key = ['quizid' => $quizid, 'userid' => $event->relateduserid];
+        $left = ['quiz' => $quizid, 'userid' => $event->relateduserid, 'preview' => 0];
+        $last = (int)$DB->get_field('quiz_attempts', 'MAX(attempt)', $left);
+        // A warm-up for the attempt after the deleted one can be there already. The next attempt gets a lower number.
+        $select = 'quizid = :quizid AND userid = :userid AND (attempt = :attempt OR attempt > :last)';
+        $params = $key + ['attempt' => $attempt->attempt, 'last' => $last];
+        $DB->delete_records_select('quizaccess_warmup_answer', $select, $params);
+        $DB->delete_records_select('quizaccess_warmup_pass', $select, $params);
     }
 
     /**

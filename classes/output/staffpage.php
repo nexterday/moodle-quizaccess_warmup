@@ -96,7 +96,7 @@ class staffpage implements named_templatable, renderable {
             'quizurl' => $this->access->quizobj->view_url()->out(false),
             'duty' => settings::duty_options()[$settings->duty],
             'off' => $settings->duty === settings::DUTY_OFF,
-            'editurl' => has_capability('quizaccess/warmup:manage', $context)
+            'editurl' => access::may('quizaccess/warmup:manage', $context)
                 ? (new moodle_url('/mod/quiz/accessrule/warmup/edit.php', ['cmid' => $cmid]))->out(false) : '',
             'groupmenu' => groups_print_activity_menu($this->access->cm, $url, true),
             'nogroup' => $this->people->is_limited() && !$this->people->groups(),
@@ -104,7 +104,7 @@ class staffpage implements named_templatable, renderable {
         if ($data['nogroup']) {
             return $data;
         }
-        $mayexempt = has_capability('quizaccess/warmup:exempt', $context);
+        $mayexempt = access::may('quizaccess/warmup:exempt', $context);
         $exempturl = new moodle_url('/mod/quiz/accessrule/warmup/exempt.php', ['cmid' => $cmid]);
         $exemptions = $mayexempt ? exemptions::visible($this->people) : [];
         $questions = (new progress($this->people))->questions($this->groupid);

@@ -80,6 +80,10 @@ class walk {
      * @return stdClass[] by id
      */
     public function cards(): array {
+        if ($this->settings->duty === settings::DUTY_OFF) {
+            // Teachers can prepare cards while the warm-up is off. Until then nobody reads them or asks for answers.
+            return [];
+        }
         if ($this->cards === null) {
             $quizid = (int)$this->quizobj->get_quizid();
             if ($this->gate->is_running() && !$this->gate->is_preview()) {
@@ -145,7 +149,9 @@ class walk {
         if (!$this->settings->mintime || !$this->stores()) {
             return 0;
         }
-        $needed = $this->settings->mintime * count($this->cards());
+        // Cards of an unknown kind are not on the page, so nobody waits for them.
+        $shown = array_filter($this->cards(), fn($card) => cardtypes::get($card->type) !== null);
+        $needed = $this->settings->mintime * count($shown);
         return max(0, $needed - (di::get(clock::class)->time() - (int)$this->pass()->timestarted));
     }
 

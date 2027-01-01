@@ -100,9 +100,36 @@ final class cleanup_test extends quiz_testcase {
         global $DB;
         [$quiz, $student, $first] = $this->finished(settings::DUTY_EACH);
         $this->warmup->create_pass(['quizid' => $quiz->id, 'userid' => $student->id, 'attempt' => 2]);
+        $this->finish_attempt($quiz, $student);
         $this->setAdminUser();
         quiz_delete_attempt($first->id, quiz_settings::create($quiz->id)->get_quiz());
         $this->assertSame(['2'], $DB->get_fieldset('quizaccess_warmup_pass', 'attempt', ['quizid' => $quiz->id]));
+    }
+
+    /**
+     * The warm-up for the third attempt was done already when the second attempt is deleted. The next one is number 2 again.
+     */
+    public function test_later_warmup_goes_too(): void {
+        global $DB;
+        [$quiz, $student] = $this->finished(settings::DUTY_EACH);
+        $this->warmup->create_pass(['quizid' => $quiz->id, 'userid' => $student->id, 'attempt' => 2]);
+        $second = $this->finish_attempt($quiz, $student);
+        $this->warmup->create_pass(['quizid' => $quiz->id, 'userid' => $student->id, 'attempt' => 3]);
+        $this->setAdminUser();
+        quiz_delete_attempt($second->id, quiz_settings::create($quiz->id)->get_quiz());
+        $this->assertSame(['1'], $DB->get_fieldset('quizaccess_warmup_pass', 'attempt', ['quizid' => $quiz->id]));
+        $this->assertTrue($this->blocks($quiz, $student));
+    }
+
+    /**
+     * Where once is enough, a warm-up with a higher number than the next attempt counts too.
+     */
+    public function test_once_with_a_higher_number(): void {
+        $quiz = $this->create_quiz(['warmup_duty' => settings::DUTY_ONCE]);
+        $this->warmup->create_card(['quizid' => $quiz->id]);
+        $student = $this->create_student();
+        $this->warmup->create_pass(['quizid' => $quiz->id, 'userid' => $student->id, 'attempt' => 2]);
+        $this->assertFalse($this->blocks($quiz, $student));
     }
 
     /**

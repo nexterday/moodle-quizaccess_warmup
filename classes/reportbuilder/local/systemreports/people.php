@@ -36,6 +36,7 @@ use core_reportbuilder\system_report;
 use lang_string;
 use moodle_url;
 use pix_icon;
+use quizaccess_warmup\local\access;
 use quizaccess_warmup\local\passes;
 use quizaccess_warmup\local\people as visible_people;
 use quizaccess_warmup\local\progress;
@@ -53,7 +54,7 @@ class people extends system_report {
      */
     protected function can_view(): bool {
         $context = $this->get_context();
-        return $context->contextlevel == CONTEXT_MODULE && has_capability('quizaccess/warmup:viewreport', $context);
+        return $context->contextlevel == CONTEXT_MODULE && access::may('quizaccess/warmup:viewreport', $context);
     }
 
     #[\Override]
@@ -84,7 +85,7 @@ class people extends system_report {
         $this->add_filter_from_entity('user:fullname');
         $state = progress::state_sql($quizid, $duty, $u);
         $this->add_state($state);
-        if (has_capability('quizaccess/warmup:exempt', $context) && in_array($duty, settings::NEEDED, true)) {
+        if (access::may('quizaccess/warmup:exempt', $context) && in_array($duty, settings::NEEDED, true)) {
             $url = new moodle_url('/mod/quiz/accessrule/warmup/exempt.php', ['cmid' => $cm->id, 'userid' => ':id']);
             $text = new lang_string('exempt', 'quizaccess_warmup');
             $this->add_base_fields("$u.id, $state AS warmupstate");

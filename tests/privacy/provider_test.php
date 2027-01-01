@@ -64,7 +64,12 @@ final class provider_test extends provider_testcase {
         $warmup = $generator->get_plugin_generator('quizaccess_warmup');
         $card = $warmup->create_card([
             'quizid' => $this->quiz->id, 'title' => 'Ohm & co', 'usermodified' => $this->people['lin']->id,
+            'type' => 'flash', 'config' => '{"v":1,"back":"I = U / R"}',
         ]);
+        get_file_storage()->create_file_from_string([
+            'contextid' => $this->context->id, 'component' => 'quizaccess_warmup', 'filearea' => 'content',
+            'itemid' => $card->id, 'filepath' => '/', 'filename' => 'circuit.png',
+        ], 'picture');
         foreach (['mara', 'jonas'] as $name) {
             $id = $this->people[$name]->id;
             $warmup->create_pass(['quizid' => $this->quiz->id, 'userid' => $id, 'cardid' => $card->id, 'seen' => "[$card->id]"]);
@@ -101,7 +106,7 @@ final class provider_test extends provider_testcase {
             'quizaccess_warmup_exempt' => ['id'],
             'quizaccess_warmup_pass' => ['id'],
             'quizaccess_warmup_answer' => ['id'],
-            'quizaccess_warmup_card' => ['id', 'type', 'sortorder', 'everytime', 'inpanel', 'contentformat', 'config'],
+            'quizaccess_warmup_card' => ['id', 'type', 'sortorder', 'everytime', 'inpanel', 'contentformat'],
             'quizaccess_warmup' => [
                 'id', 'duty', 'allowskip', 'mintime', 'confirmtext', 'panel', 'layout', 'mixed', 'sharing',
             ],
@@ -155,6 +160,9 @@ final class provider_test extends provider_testcase {
         $data = $this->export('lin');
         $this->assertSame('Yes', $data->exemptions[0]->givenbyme);
         $this->assertSame('Ohm &amp; co', $data->cards[0]->title);
+        $this->assertSame(['back' => 'I = U / R'], $data->cards[0]->details);
+        $files = writer::with_context($this->context)->get_files([get_string('pluginname', 'quizaccess_warmup')]);
+        $this->assertCount(1, $files);
         $this->assertStringNotContainsString($this->people['mara']->lastname, json_encode($data));
     }
 

@@ -153,7 +153,7 @@ class deckpage implements named_templatable, renderable {
             'preview' => $gate->is_preview(),
             'done' => !$stores && $gate->is_done() && !$gate->is_preview() && !$gate->is_running(),
             'running' => $gate->is_running(),
-            'editurl' => has_capability('quizaccess/warmup:manage', $this->access->context)
+            'editurl' => access::may('quizaccess/warmup:manage', $this->access->context)
                 ? (new moodle_url('/mod/quiz/accessrule/warmup/edit.php', ['cmid' => $cmid]))->out(false) : '',
             'allurl' => $later ? (new moodle_url($url, ['all' => 1]))->out(false) : '',
             'neededurl' => $this->all && $gate->is_open() ? $url->out(false) : '',

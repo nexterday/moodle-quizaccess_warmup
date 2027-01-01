@@ -53,7 +53,7 @@ If you add a card while somebody is going through the deck, they are shown the n
 ## Before an exam
 
 - Read all cards as if you were a student who wants to find a hint. **Everybody who may attempt the quiz can read them days before**, also in the source of the page.
-- Choose *Exam start*. Tick *At hand during the attempt* only on cards that are allowed as an aid. All others stay closed while the attempt runs.
+- Choose *Exam start*. Tick *At hand during the attempt* only on cards that are allowed as an aid. All others stay closed while the attempt runs, also their pictures and films. Moodle cannot close a page that was opened before in another tab; that is up to the people in the room.
 - Leave *Least time per card* at 0 if the exam starts for everybody at the same moment. Waiting costs slow readers nothing, but it makes a full room nervous.
 - If the quiz has a closing time, the warm-up does not extend it. Open the quiz a few minutes earlier.
 - A film from another site needs that site. Upload the file instead.
