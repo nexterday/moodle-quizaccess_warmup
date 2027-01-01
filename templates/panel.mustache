@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/panel
+
+    Cards that may be used during the attempt. Without scripts they stand below the questions.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * cards - Cards with id, title, typename, icon and body as HTML.
+    * single - Whether there is only one card, which is open then.
+    * key - Name under which the browser remembers what is open.
+
+    Example context (json):
+    {
+        "single": true,
+        "key": "5-12",
+        "cards": [{"id": 4, "typename": "Formula sheet", "icon": "fa-square-root-variable", "title": "Direct current",
+            "body": "<p>U = R · I</p>"}]
+    }
+}}
+<div class="warmup warmup-dock" data-region="warmup-dock" hidden>
+    <button type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="warmup-panel">
+        <i class="fa fa-note-sticky fa-fw" aria-hidden="true"></i> {{#str}}paneltitle, quizaccess_warmup{{/str}}
+    </button>
+</div>
+<section class="warmup warmup-panel" id="warmup-panel" data-region="warmup-panel" data-key="{{key}}" aria-labelledby="warmup-panel-title">
+    <div class="warmup-panelhead">
+        <h2 class="warmup-section" id="warmup-panel-title" tabindex="-1">{{#str}}paneltitle, quizaccess_warmup{{/str}}</h2>
+        <button type="button" class="btn btn-icon" data-action="close" hidden>
+            <i class="fa fa-xmark fa-fw" aria-hidden="true"></i><span class="visually-hidden">{{#str}}closebuttontitle{{/str}}</span>
+        </button>
+    </div>
+    <div class="warmup-panelbody">
+        {{#cards}}
+        <details class="warmup-panelcard" data-card="{{id}}"{{#single}} open{{/single}}>
+            <summary><i class="fa {{icon}} fa-fw" aria-hidden="true"></i> {{{title}}}</summary>
+            <div class="warmup-body">{{{body}}}</div>
+        </details>
+        {{/cards}}
+    </div>
+</section>

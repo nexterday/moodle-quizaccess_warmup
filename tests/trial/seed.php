@@ -43,6 +43,7 @@ require_once($CFG->libdir . '/testing/generator/lib.php');
 
 [$options] = cli_get_params([
     'password' => '', 'students' => 20, 'duty' => 2, 'attempts' => 3, 'course' => 'EL1', 'mintime' => 0, 'layout' => 0,
+    'secure' => 0,
 ]);
 if ($options['password'] === '') {
     cli_error('Choose a password for the test accounts: --password=...');
@@ -95,6 +96,7 @@ $quiz = $generator->create_module('quiz', [
     'course' => $course->id, 'name' => 'Circuits: resistors & power', 'intro' => 'Two questions about direct current.',
     'timelimit' => 2700, 'attempts' => $options['attempts'], 'grade' => 10, 'sumgrades' => 2, 'questionsperpage' => 1,
     'warmup_duty' => $options['duty'], 'warmup_mintime' => $options['mintime'], 'warmup_layout' => $options['layout'],
+    'browsersecurity' => $options['secure'] ? 'securewindow' : '-',
     'warmup_confirmtext' => 'I have read the rules of this quiz.',
 ]);
 $questions = $generator->get_plugin_generator('core_question');

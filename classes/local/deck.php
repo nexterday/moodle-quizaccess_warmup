@@ -46,6 +46,17 @@ class deck {
     }
 
     /**
+     * Cards that may be used during an attempt.
+     *
+     * @param int $quizid
+     * @return stdClass[] by id, in order
+     */
+    public static function panel_cards(int $quizid): array {
+        global $DB;
+        return $DB->get_records('quizaccess_warmup_card', ['quizid' => $quizid, 'inpanel' => 1], 'sortorder, id');
+    }
+
+    /**
      * Numbers of cards without reading their texts, for pages that only need to know whether there is something to do.
      *
      * @param int $quizid

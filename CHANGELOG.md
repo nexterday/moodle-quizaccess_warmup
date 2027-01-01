@@ -18,3 +18,5 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Questions are judged at once, never block, and only the first answer is stored.
 - Least time per card, counted on the server, and a sentence to confirm.
 - Cards can be read without a network; only the start waits for the server.
+- Side panel during the attempt with the cards the teacher has released, also in the secure window. While an attempt runs, the
+  other cards cannot be opened.

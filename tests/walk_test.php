@@ -339,6 +339,25 @@ final class walk_test extends quiz_testcase {
     }
 
     /**
+     * While an attempt runs, the page shows only what is at hand in the attempt as well.
+     */
+    public function test_running_attempt_shows_only_released_cards(): void {
+        global $DB;
+        [$quiz, $ids] = $this->quiz_with_cards(3, ['warmup_panel' => 1], [
+            1 => ['inpanel' => 1],
+            2 => ['type' => 'question', 'config' => self::QUESTION],
+        ]);
+        $student = $this->create_student();
+        $this->start_attempt($quiz, $student);
+        $this->assertSame([$ids[1]], array_keys($this->walk($quiz, $student)->cards()));
+        $this->assertSame([$ids[1]], array_keys($this->walk($quiz, $student, true)->cards()));
+        $this->assertFalse(check_answer::execute($quiz->cmid, $ids[2], '1', true)['valid']);
+        $DB->set_field('quizaccess_warmup', 'panel', 0, ['quizid' => $quiz->id]);
+        \cache_helper::purge_by_event('changesincourse');
+        $this->assertSame([], $this->walk($quiz, $student)->cards());
+    }
+
+    /**
      * The page of the quiz links to the cards, and for staff to the editor.
      */
     public function test_description(): void {
