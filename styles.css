@@ -129,7 +129,6 @@ Styles of the quiz warm-up. All of them stay inside of the class "warmup".
 }
 
 /* Formulas are read from left to right in every language. */
-.warmup mjx-container,
 .warmup .MathJax {
     direction: ltr;
     unicode-bidi: isolate;
