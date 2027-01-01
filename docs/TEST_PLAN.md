@@ -149,3 +149,23 @@ A quiz "Circuits" with two questions, a warm-up of two cards that is needed once
 - [ ] TP-87 Remove the right *Let somebody start without the warm-up* from `assistant`. Buttons and reasons are gone, the table stays. (automatic)
 - [ ] TP-88 Restrict the quiz to one group. The others are not counted as missing. (automatic)
 - [ ] TP-89 Site administration > Reports > Custom reports: make a report with the source *Quiz warm-up*. (automatic)
+
+## Copies, backups and personal data
+
+Use the course of the seed script after a few students have finished the warm-up.
+
+- [ ] TP-90 Duplicate the quiz in the course. The copy has all nine cards with pictures, the same settings, and nobody has begun. (automatic)
+- [ ] TP-91 Back up the course with users and restore it as a new one. Mara is *Ready* there too, somebody who stopped at card 4 goes on at
+  card 4 of the copy, and a link in a card to the quiz leads to the new quiz. (automatic)
+- [ ] TP-92 Back up without users. Cards, settings and exemptions of groups come back, no names and no reasons. (automatic)
+- [ ] TP-93 Back up with *Anonymise information*. The file holds no reason of an exemption. (automatic)
+- [ ] TP-94 Lock *Least time per card* at 0 for the site, then restore a quiz that had 20 seconds. The restored quiz has 0. (automatic)
+- [ ] TP-95 Restore the backup on another site that lacks a plugin with an own kind of card. The editor says *Unknown type of card*, students
+  see the other cards and can start.
+- [ ] TP-96 *Reset course* with *Delete all quiz attempts*. The next student has to do the warm-up again. Without this tick, everything stays.
+  (automatic)
+- [ ] TP-97 *Before each attempt*: delete the only attempt of a student. The warm-up is needed again. With *Needed once* it is not. (automatic)
+- [ ] TP-98 Let the group "Monday lab" through, then delete the group. The exemption is gone. (automatic)
+- [ ] TP-99 Export the data of a student (*Privacy and policies > Data requests*). The file holds their progress, answers and the reason of their
+  exemption, and nobody else. (automatic)
+- [ ] TP-100 Delete the data of a teacher. The cards stay, the name is gone. (automatic)

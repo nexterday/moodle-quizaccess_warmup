@@ -125,6 +125,16 @@ class settings {
     }
 
     /**
+     * Values from outside of the form, with what the site has locked put over them.
+     *
+     * @param array $values
+     * @return stdClass
+     */
+    public static function with_locks(array $values): stdClass {
+        return self::clean(array_intersect_key((array)self::site_defaults(), array_flip(self::locked())) + $values);
+    }
+
+    /**
      * Brings values from anywhere into their allowed range.
      *
      * @param array $values field => value, missing fields get the default
@@ -318,8 +328,7 @@ class settings {
         }
         $existing = $DB->get_record('quizaccess_warmup', ['quizid' => $quiz->id]);
         // A lock of the site also holds for what web services and scripts send.
-        $locked = array_intersect_key((array)self::site_defaults(), array_flip(self::locked()));
-        $record = self::clean($locked + $sent + (array)$existing);
+        $record = self::with_locks($sent + (array)$existing);
         if (!$existing && $record->duty === self::DUTY_OFF) {
             return;
         }

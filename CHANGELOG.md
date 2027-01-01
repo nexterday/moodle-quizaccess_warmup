@@ -23,3 +23,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Source for own reports about all warm-ups of a site.
 - Side panel during the attempt with the cards the teacher has released, also in the secure window. While an attempt runs, the
   other cards cannot be opened.
+- Backup, restore and copies with cards, pictures and films, and with progress and exemptions if people are included.
+- A course reset, a deleted attempt and a deleted group also clear the notes of the warm-up that belong to them.
+- Export and deletion of personal data.
+- Guides for teachers, administrators and developers of own kinds of cards.
