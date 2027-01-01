@@ -1,0 +1,34 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/width
+
+    Switch between the width of a phone and that of a laptop in the preview.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+    }
+}}
+<div class="btn-group btn-group-sm" role="group" aria-label="{{#str}}previewwidth, quizaccess_warmup{{/str}}" data-region="width" hidden>
+    <button type="button" class="btn btn-outline-secondary" data-width="phone" aria-pressed="false"><i class="fa fa-mobile-screen fa-fw" aria-hidden="true"></i> {{#str}}phone, quizaccess_warmup{{/str}}</button>
+    <button type="button" class="btn btn-outline-secondary" data-width="laptop" aria-pressed="true"><i class="fa fa-laptop fa-fw" aria-hidden="true"></i> {{#str}}laptop, quizaccess_warmup{{/str}}</button>
+</div>

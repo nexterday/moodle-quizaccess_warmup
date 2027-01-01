@@ -133,7 +133,7 @@ class quizaccess_warmup extends access_rule_base {
 
     #[\Override]
     public static function add_settings_form_fields(mod_quiz_mod_form $quizform, MoodleQuickForm $mform) {
-        settings::add_form_fields($mform, $quizform->get_context());
+        settings::add_form_fields($mform, $quizform->get_context(), (int)($quizform->get_coursemodule()->id ?? 0));
     }
 
     #[\Override]
