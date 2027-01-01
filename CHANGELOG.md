@@ -18,5 +18,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Questions are judged at once, never block, and only the first answer is stored.
 - Least time per card, counted on the server, and a sentence to confirm.
 - Cards can be read without a network; only the start waits for the server.
+- Staff page with who is ready, which questions on cards went wrong, and a table to filter and download, within the own groups.
+- People and groups can be let through without the warm-up, with a reason.
+- Source for own reports about all warm-ups of a site.
 - Side panel during the attempt with the cards the teacher has released, also in the secure window. While an attempt runs, the
   other cards cannot be opened.

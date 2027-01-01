@@ -133,3 +133,19 @@ A quiz "Circuits" with two questions, a warm-up of two cards that is needed once
   (automatic)
 - [ ] TP-77 Finish the attempt and open the review. There is no panel. (automatic)
 - [ ] TP-78 Release a card, or take the release back, while somebody is in the attempt. It holds from the next page on.
+
+## Who is ready
+
+- [ ] TP-80 As `teacher`, follow *Who is ready* on the page of the quiz. The figures add up to the number of students, and the table agrees with
+  them. Filter by *Not begun* and download the list: it has the same people. (figures and states automatic)
+- [ ] TP-81 Set the quiz to separate groups. `assistant` sees only the people of *Monday lab*: in the figures, the questions, the table, the download
+  and the list of those let through. Change `groupid` in the request of the table to another group: it is empty. (automatic)
+- [ ] TP-82 Separate groups, and a teacher in no group: a sentence says why there is nobody. (automatic)
+- [ ] TP-83 Let a student through with the reason *Bus & train were late*. The student starts without the cards. Take it back: the next
+  attempt needs them again, a running one goes on. (first part automatic)
+- [ ] TP-84 Let a group through. Put somebody into the group afterwards: that person is let through as well.
+- [ ] TP-85 Five students answer a question, one of them wrongly: 20% is shown. With four answers there is no figure. (automatic)
+- [ ] TP-86 As `s001`, open `report.php` and `exempt.php` of the quiz directly: no permission. (automatic)
+- [ ] TP-87 Remove the right *Let somebody start without the warm-up* from `assistant`. Buttons and reasons are gone, the table stays. (automatic)
+- [ ] TP-88 Restrict the quiz to one group. The others are not counted as missing. (automatic)
+- [ ] TP-89 Site administration > Reports > Custom reports: make a report with the source *Quiz warm-up*. (automatic)

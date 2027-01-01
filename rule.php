@@ -86,6 +86,10 @@ class quizaccess_warmup extends access_rule_base {
             $url = new moodle_url('/mod/quiz/accessrule/warmup/edit.php', ['cmid' => $cmid]);
             $links[] = html_writer::link($url, get_string('editcards', 'quizaccess_warmup'));
         }
+        if (has_capability('quizaccess/warmup:viewreport', $context)) {
+            $url = new moodle_url('/mod/quiz/accessrule/warmup/report.php', ['cmid' => $cmid]);
+            $links[] = html_writer::link($url, get_string('whoisready', 'quizaccess_warmup'));
+        }
         return ($text !== '' ? $text : get_string('describenone', 'quizaccess_warmup')) . ' ' . implode(' · ', $links);
     }
 
