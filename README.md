@@ -74,6 +74,6 @@ Found a fault, or used it with a real class? Please [tell me how it went](https:
 
 | Version | Checks | Moodle | Licence |
 |:--|:--|:--|:--|
-| [1.0.0, beta](CHANGELOG.md) | [Run on every change](https://github.com/nexterday/moodle-quizaccess_warmup/actions) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+| [1.0.0, beta](CHANGELOG.md) | [![Result of the latest checks](https://img.shields.io/github/actions/workflow/status/nexterday/moodle-quizaccess_warmup/ci.yml?branch=main&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_warmup/actions/workflows/ci.yml) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
 
 Copyright 2027 [Nexterday](https://github.com/nexterday). Use at your own risk.
