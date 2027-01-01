@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. A student presses Attempt quiz at once. The quiz does not start and shows a button to the warm-up. After the last card, the attempt starts and the clock runs.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="181" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">1 straight to it</text>
+<rect x="24" y="76" width="150" height="96" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<text x="36" y="106" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Attempt quiz</text>
+<text x="36" y="130" font-size="14" font-weight="700" fill="#59636e" text-anchor="start" xml:space="preserve">pressed</text>
+<circle cx="228" cy="116" r="26" fill="none" stroke="#59636e" stroke-width="2.4"/>
+<path d="M222 107v18M234 107v18" fill="none" stroke="#59636e" stroke-width="2.8"/>
+<text x="228" y="163" font-size="14" font-weight="700" fill="#59636e" text-anchor="middle" xml:space="preserve">not running</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The student wants to</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">begin right away.</text>
+<path d="M303 147l-12-9v18z" fill="#59636e"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="322" y="4" width="150" height="24" fill="#ffffff"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">2 cards first</text>
+<rect x="340" y="70" width="130" height="96" rx="7" fill="#ffffff" stroke="#8c959f" stroke-width="1.8"/>
+<rect x="333" y="77" width="130" height="96" rx="7" fill="#ffffff" stroke="#8c959f" stroke-width="1.8"/>
+<rect x="326" y="84" width="130" height="96" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="2.4"/>
+<text x="391.0" y="127.0" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">Open the</text>
+<text x="391.0" y="149.0" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">warm-up</text>
+<circle cx="528" cy="118" r="26" fill="none" stroke="#59636e" stroke-width="2.4"/>
+<path d="M522 109v18M534 109v18" fill="none" stroke="#59636e" stroke-width="2.8"/>
+<text x="528" y="165" font-size="14" font-weight="700" fill="#59636e" text-anchor="middle" xml:space="preserve">not running</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The quiz stays closed</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">and shows the way.</text>
+<path d="M609 147l-12-9v18z" fill="#59636e"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="628" y="4" width="170" height="24" fill="#ffffff"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">3 then the quiz</text>
+<rect x="636" y="76" width="150" height="96" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+<text x="648" y="106" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Question 1</text>
+<circle cx="840" cy="116" r="26" fill="none" stroke="#b42318" stroke-width="2.4"/>
+<path d="M840 99V116H855" fill="none" stroke="#b42318" stroke-width="2.8"/>
+<text x="840" y="163" font-size="14" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">running</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The last card is the</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">start button.</text>
+</g>
+</svg>

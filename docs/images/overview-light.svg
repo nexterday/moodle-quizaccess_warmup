@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 254" role="img" aria-labelledby="t">
+<title id="t">Without the plugin, a student opens the quiz and reads question 1 while the clock is already running. With it, the student first goes through a few cards, here with the formulas U = R times I and P = U times I, while the clock waits. Then question 1 begins.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="436" height="232" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="88" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">without</text>
+<rect x="24" y="72" width="220" height="96" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<text x="36" y="102" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Question 1</text>
+<text x="36" y="126" font-size="14" font-weight="700" fill="#59636e" text-anchor="start" xml:space="preserve">A lamp takes 60 W</text>
+<text x="36" y="150" font-size="14" font-weight="700" fill="#59636e" text-anchor="start" xml:space="preserve">at 230 V ...</text>
+<circle cx="336" cy="112" r="26" fill="none" stroke="#b42318" stroke-width="2.4"/>
+<path d="M336 95V112H351" fill="none" stroke="#b42318" stroke-width="2.8"/>
+<text x="336" y="159" font-size="14" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">already running</text>
+<text x="24" y="224" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The first minute goes into thinking back.</text>
+<rect x="462" y="16" width="436" height="232" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+<rect x="476" y="4" width="160" height="24" fill="#ffffff"/>
+<text x="484" y="22" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" xml:space="preserve">with a warm-up</text>
+<rect x="496" y="66" width="120" height="96" rx="7" fill="#ffffff" stroke="#8c959f" stroke-width="1.8"/>
+<rect x="489" y="73" width="120" height="96" rx="7" fill="#ffffff" stroke="#8c959f" stroke-width="1.8"/>
+<rect x="482" y="80" width="120" height="96" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="2.4"/>
+<text x="542.0" y="123.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">U = R · I</text>
+<text x="542.0" y="145.0" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">P = U · I</text>
+<circle cx="648" cy="112" r="26" fill="none" stroke="#59636e" stroke-width="2.4"/>
+<path d="M642 103v18M654 103v18" fill="none" stroke="#59636e" stroke-width="2.8"/>
+<text x="648" y="159" font-size="14" font-weight="700" fill="#59636e" text-anchor="middle" xml:space="preserve">waits</text>
+<path d="M684 112H700" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M712 112l-13-8v16z" fill="#0f766e"/>
+<rect x="720" y="72" width="158" height="96" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<text x="732" y="102" font-size="14" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Question 1</text>
+<text x="732" y="126" font-size="14" font-weight="700" fill="#59636e" text-anchor="start" xml:space="preserve">A lamp takes</text>
+<text x="732" y="150" font-size="14" font-weight="700" fill="#59636e" text-anchor="start" xml:space="preserve">60 W ...</text>
+<text x="484" y="224" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">First the cards, then the clock.</text>
+</g>
+</svg>
