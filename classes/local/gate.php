@@ -190,7 +190,7 @@ class gate {
      * @return bool
      */
     public function blocks(): bool {
-        return in_array($this->settings->duty, [settings::DUTY_ONCE, settings::DUTY_EACH], true)
+        return in_array($this->settings->duty, settings::NEEDED, true)
             && !$this->exempt && $this->is_open();
     }
 

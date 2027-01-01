@@ -1,0 +1,131 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_warmup/report
+
+    Who is ready for the quiz, for staff.
+
+    @package    quizaccess_warmup
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * quizname - Name of the quiz.
+    * quizurl - Address of the quiz.
+    * duty - How the warm-up is asked for.
+    * off - Whether the warm-up is switched off.
+    * editurl - Address of the editor, or empty.
+    * groupmenu - Choice of a group as HTML, or empty.
+    * nogroup - Whether the person sees nobody, because of being in no group.
+    * all - Number of people.
+    * states - Figures with state, label, number and share in percent.
+    * questions - Questions with title, people, wrong in percent, and whether there are enough answers.
+    * hasquestions - Whether there are any.
+    * least - Fewest answers for a figure.
+    * table - The table as HTML.
+    * exemptions - Exemptions with id, name, isgroup, reason, by and time.
+    * hasexemptions - Whether there are any.
+    * groupurl - Address to let a group through, or empty.
+    * action - Address the buttons send to.
+    * sesskey - Session key.
+
+    Example context (json):
+    {
+        "quizname": "Circuits",
+        "quizurl": "https://example.com/mod/quiz/view.php?id=12",
+        "duty": "Needed once",
+        "off": false,
+        "editurl": "https://example.com/mod/quiz/accessrule/warmup/edit.php?cmid=12",
+        "groupmenu": "",
+        "nogroup": false,
+        "all": 40,
+        "states": [
+            {"state": "ready", "label": "Ready", "number": 30, "share": 75},
+            {"state": "middle", "label": "In the middle", "number": 4, "share": 10},
+            {"state": "none", "label": "Not begun", "number": 6, "share": 15}
+        ],
+        "questions": [{"title": "Current of a lamp", "people": 28, "wrong": 43, "enough": true}],
+        "hasquestions": true,
+        "least": 5,
+        "table": "<p>Table</p>",
+        "exemptions": [{"id": 3, "name": "Jonas Coulomb", "isgroup": false, "reason": "Late from another exam", "by": "Lin Ampere", "time": "4 Jan 2027"}],
+        "hasexemptions": true,
+        "groupurl": "https://example.com/mod/quiz/accessrule/warmup/exempt.php?cmid=12",
+        "action": "https://example.com/mod/quiz/accessrule/warmup/report.php?cmid=12",
+        "sesskey": "abc"
+    }
+}}
+<div class="warmup warmup-report">
+    <div class="warmup-head">
+        <div>
+            <h2>{{#str}}whoisready, quizaccess_warmup{{/str}}</h2>
+            <p class="mb-0"><a href="{{quizurl}}">{{quizname}}</a> · {{duty}}{{#editurl}} · <a href="{{editurl}}">{{#str}}editcards, quizaccess_warmup{{/str}}</a>{{/editurl}}</p>
+        </div>
+        {{{groupmenu}}}
+    </div>
+    {{#off}}<p class="warmup-hint"><i class="fa fa-circle-info fa-fw" aria-hidden="true"></i> {{#str}}reportoff, quizaccess_warmup{{/str}}</p>{{/off}}
+    {{#nogroup}}<p class="warmup-hint"><i class="fa fa-circle-info fa-fw" aria-hidden="true"></i> {{#str}}reportnogroup, quizaccess_warmup{{/str}}</p>{{/nogroup}}
+    {{^nogroup}}
+    <dl class="warmup-figures">
+        {{#states}}
+        <div data-state="{{state}}"><dt>{{label}}</dt><dd>{{number}}</dd></div>
+        {{/states}}
+    </dl>
+    <div class="warmup-share" aria-hidden="true">{{#states}}<span data-state="{{state}}" style="width: {{share}}%"></span>{{/states}}</div>
+
+    {{#hasquestions}}
+    <section aria-labelledby="warmup-questions-title">
+        <h3 class="warmup-section" id="warmup-questions-title">{{#str}}wentwrong, quizaccess_warmup{{/str}}</h3>
+        <ul class="warmup-wrongs">
+            {{#questions}}
+            <li>
+                <span>{{title}}</span>
+                {{#enough}}<span class="warmup-bar" aria-hidden="true"><span style="width: {{wrong}}%"></span></span>
+                <span>{{#str}}wrongof, quizaccess_warmup, {"wrong": {{wrong}}, "people": {{people}} }{{/str}}</span>{{/enough}}
+                {{^enough}}<span class="warmup-note">{{#str}}fewanswers, quizaccess_warmup, {{least}}{{/str}}</span>{{/enough}}
+            </li>
+            {{/questions}}
+        </ul>
+    </section>
+    {{/hasquestions}}
+
+    <section aria-labelledby="warmup-people-title">
+        <h3 class="warmup-section" id="warmup-people-title">{{#str}}students{{/str}}</h3>
+        {{{table}}}
+    </section>
+
+    {{#hasexemptions}}
+    <section aria-labelledby="warmup-exempt-title">
+        <h3 class="warmup-section" id="warmup-exempt-title">{{#str}}letthrough, quizaccess_warmup{{/str}}</h3>
+        <ul class="warmup-list">
+            {{#exemptions}}
+            <li class="warmup-row">
+                <span class="warmup-rowicon"><i class="fa {{#isgroup}}fa-users{{/isgroup}}{{^isgroup}}fa-user{{/isgroup}} fa-fw" aria-hidden="true"></i></span>
+                <span class="warmup-rowtext">{{name}}: {{reason}}<small>{{by}} · {{time}}</small></span>
+                <form method="post" action="{{action}}" class="warmup-rowbuttons">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <button class="btn btn-icon" name="remove" value="{{id}}" title="{{#str}}takeback, quizaccess_warmup{{/str}}" aria-label="{{#str}}takeback, quizaccess_warmup{{/str}}: {{name}}"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                </form>
+            </li>
+            {{/exemptions}}
+        </ul>
+    </section>
+    {{/hasexemptions}}
+    {{#groupurl}}<p class="mt-4"><a class="btn btn-secondary" href="{{groupurl}}">{{#str}}exemptgroup, quizaccess_warmup{{/str}}</a></p>{{/groupurl}}
+    {{/nogroup}}
+</div>

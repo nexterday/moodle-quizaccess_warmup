@@ -37,6 +37,10 @@ class behat_quizaccess_warmup_generator extends behat_generator_base {
                 'singular' => 'pass', 'datagenerator' => 'pass', 'required' => ['quiz', 'user'],
                 'switchids' => ['quiz' => 'quizid', 'user' => 'userid'],
             ],
+            'exemptions' => [
+                'singular' => 'exemption', 'datagenerator' => 'exempt', 'required' => ['quiz', 'user'],
+                'switchids' => ['quiz' => 'quizid', 'user' => 'userid'],
+            ],
         ];
     }
 

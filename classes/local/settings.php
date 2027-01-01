@@ -49,6 +49,8 @@ class settings {
     public const DUTY_ONCE = 2;
     /** Needed before each attempt. */
     public const DUTY_EACH = 3;
+    /** With these, the attempt waits for the warm-up. */
+    public const NEEDED = [self::DUTY_ONCE, self::DUTY_EACH];
 
     /** One card at a time. */
     public const LAYOUT_DECK = 0;
