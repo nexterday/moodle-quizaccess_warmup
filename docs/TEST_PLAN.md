@@ -24,6 +24,7 @@ php mod/quiz/accessrule/warmup/tests/trial/seed.php --password=<choose one> --st
 | `--attempts` | Attempts allowed in the quiz | 3 |
 | `--mintime` | Least time per card in seconds | 0 |
 | `--layout` | 0 one card at a time, 1 list | 0 |
+| `--secure` | 1 opens the quiz in a window with JavaScript security | 0 |
 | `--course` | Short name of the course | `EL1` |
 
 You get the course "Electronics A & B", the staff `teacher` and `assistant` (only in the group "Monday lab"), and the quiz "Circuits: resistors &
@@ -118,3 +119,17 @@ A quiz "Circuits" with two questions, a warm-up of two cards that is needed once
 - [ ] TP-66 Choose *Show as a list*. The choice holds in the next quiz and on other devices.
 - [ ] TP-67 As `teacher`, open the deck. It says that nothing is stored, and that is so. (automatic)
 - [ ] TP-68 Ask the system for less motion. Cards and flashcards change without sliding or turning.
+
+## During the attempt
+
+- [ ] TP-70 Start the attempt as `s001` and press *Cards at hand*. The formula sheet and the two other released cards open at the side; the others
+  are not there. Type an answer with the panel open. (automatic)
+- [ ] TP-71 Open a card, go to the next question: the panel and the card are still open. On a phone the panel starts closed on each page.
+- [ ] TP-72 Close the panel with Escape. The focus is on the button again. (by keyboard only)
+- [ ] TP-73 Scroll a long question. The button stays below the time and covers neither the time nor the navigation.
+- [ ] TP-74 The same with *Full screen pop-up with some JavaScript security* (`--secure=1`) and in Safe Exam Browser.
+- [ ] TP-75 Turn scripts off. The released cards stand below the questions.
+- [ ] TP-76 While the attempt runs, open `deck.php` of this quiz in a second tab, also with `&all=1`. Only the released cards can be read.
+  (automatic)
+- [ ] TP-77 Finish the attempt and open the review. There is no panel. (automatic)
+- [ ] TP-78 Release a card, or take the release back, while somebody is in the attempt. It holds from the next page on.

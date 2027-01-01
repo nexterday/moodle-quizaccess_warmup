@@ -81,7 +81,12 @@ class walk {
      */
     public function cards(): array {
         if ($this->cards === null) {
-            $this->cards = deck::cards((int)$this->quizobj->get_quizid());
+            $quizid = (int)$this->quizobj->get_quizid();
+            if ($this->gate->is_running() && !$this->gate->is_preview()) {
+                // While the clock runs, this page is no way around the choice of the teacher.
+                return $this->cards = $this->settings->panel ? deck::panel_cards($quizid) : [];
+            }
+            $this->cards = deck::cards($quizid);
             if ($this->stores() && $this->gate->is_later()) {
                 $this->cards = array_filter($this->cards, fn($card) => (bool)$card->everytime);
             }

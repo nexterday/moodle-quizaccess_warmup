@@ -420,6 +420,100 @@ Styles of the quiz warm-up. All of them stay inside of the class "warmup".
     margin: 1.5rem 0 0;
 }
 
+/* The panel during an attempt. Without scripts it is a part of the page below the questions. */
+.warmup-dock {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: .75rem;
+    pointer-events: none;
+    position: sticky;
+    top: 7.25rem;
+    z-index: 5;
+}
+
+.warmup-dock[hidden] {
+    display: none;
+}
+
+.warmup-dock .btn {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    pointer-events: auto;
+}
+
+.warmup-panel {
+    border-top: 1px solid var(--wu-line);
+    margin-top: 2rem;
+    padding-top: 1rem;
+}
+
+.warmup-panel.is-side {
+    background: var(--wu-card);
+    border: 0;
+    border-inline-start: 1px solid var(--wu-line);
+    box-shadow: 0 0 24px rgba(0, 0, 0, .18);
+    inset-block: 0;
+    inset-inline-end: 0;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 1rem 2rem;
+    position: fixed;
+    max-width: 100%;
+    width: 23rem;
+    z-index: 1045;
+}
+
+.warmup-panelhead {
+    align-items: center;
+    background: var(--wu-card);
+    display: flex;
+    justify-content: space-between;
+    min-height: 3.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.warmup .warmup-panelhead .warmup-section {
+    margin: 0;
+    outline: none;
+}
+
+.warmup-panelcard {
+    border-top: 1px solid var(--wu-line);
+    overflow-wrap: anywhere;
+}
+
+.warmup-panelcard > summary {
+    font-weight: 600;
+    padding: .75rem 0;
+}
+
+.warmup-panelcard > summary .fa {
+    color: var(--wu-accent);
+}
+
+.warmup-panelcard > .warmup-body {
+    font-size: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.warmup-panelcard .warmup-formulas > div {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.warmup-panelcard .warmup-formulas .warmup-note {
+    grid-column: 1;
+}
+
+@media print {
+    .warmup-dock,
+    .warmup-panel.is-side {
+        display: none;
+    }
+}
+
 /* Editor. */
 .warmup-head,
 .warmup-previewhead {

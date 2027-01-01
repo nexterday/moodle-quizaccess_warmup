@@ -90,6 +90,30 @@ Feature: Students go through the cards before an attempt
     And I should see "Add a card"
 
   @javascript @accessibility
+  Scenario: Use a released card during the attempt
+    Given the following "quizaccess_warmup > cards" exist:
+      | quiz     | type    | title          | inpanel | config                                       |
+      | Circuits | formula | Direct current | 1       | {"rows":"Power at hand \| P = U I"}          |
+      | Circuits | text    | Second sheet   | 1       |                                              |
+    And the following "quizaccess_warmup > passes" exist:
+      | quiz     | user |
+      | Circuits | mara |
+    And I am on the "circuits" "quiz activity" page logged in as "mara"
+    When I press "Attempt quiz"
+    And I should not see "Second sheet"
+    And I press "Cards at hand"
+    Then I should see "Second sheet"
+    And I click on "Direct current" "text" in the "#warmup-panel" "css_element"
+    And I should see "Power at hand"
+    And I should not see "Ohm and all"
+    And the "#warmup-panel" "css_element" should meet accessibility standards
+    And I reload the page
+    And I should see "Power at hand"
+    And I am on the "circuits" "quizaccess_warmup > deck" page
+    And I should see "Direct current"
+    And I should not see "Ohm and all"
+
+  @javascript @accessibility
   Scenario: The deck is accessible
     Given I am on the "circuits" "quizaccess_warmup > deck" page logged in as "mara"
     Then the ".warmup" "css_element" should meet accessibility standards with "best-practice" extra tests

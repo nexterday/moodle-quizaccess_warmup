@@ -52,7 +52,8 @@ $PAGE->set_secondary_navigation(false);
 $PAGE->set_show_course_index(false);
 
 if ($walk->settings->duty === settings::DUTY_OFF || !$walk->cards()) {
-    redirect($access->quizobj->view_url(), get_string('nocardsnow', 'quizaccess_warmup'), null, notification::NOTIFY_INFO);
+    $reason = get_string($walk->gate->is_running() ? 'cardsinattempt' : 'nocardsnow', 'quizaccess_warmup');
+    redirect($access->quizobj->view_url(), $reason, null, notification::NOTIFY_INFO);
 }
 
 $page = new deckpage($access, $walk, $all);

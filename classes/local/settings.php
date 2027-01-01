@@ -112,6 +112,17 @@ class settings {
     }
 
     /**
+     * The settings of a quiz that was not loaded yet.
+     *
+     * @param int $quizid
+     * @return stdClass
+     */
+    public static function stored(int $quizid): stdClass {
+        global $DB;
+        return self::clean((array)$DB->get_record('quizaccess_warmup', ['quizid' => $quizid]));
+    }
+
+    /**
      * Brings values from anywhere into their allowed range.
      *
      * @param array $values field => value, missing fields get the default
